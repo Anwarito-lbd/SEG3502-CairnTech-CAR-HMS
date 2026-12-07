@@ -1,0 +1,64 @@
+# CAR-HMS : docker compose up --build
+# Interface : http://localhost:8080   API : http://localhost:8081/api   Courriels (Mailpit) : http://localhost:8025
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: carhms
+      POSTGRES_USER: carhms
+      POSTGRES_PASSWORD: carhms
+    volumes:
+      - carhms-pg:/var/lib/postgresql/data
+    # Aucun port publié : la base n'est joignable que par le backend sur le réseau interne
+    networks: [carhms]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U carhms -d carhms"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    networks: [carhms]
+    ports:
+      - "8025:8025"   # interface web des courriels envoyés (SMTP 1025 reste interne)
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/carhms
+      SPRING_DATASOURCE_USERNAME: carhms
+      SPRING_DATASOURCE_PASSWORD: carhms
+      SPRING_MAIL_HOST: mailpit
+      SPRING_MAIL_PORT: "1025"
+      CARHMS_WEATHER_BASE_URL: ${CARHMS_WEATHER_BASE_URL:-https://api.open-meteo.com/v1/forecast}
+      CARHMS_SCHEDULER_DELAY_MS: "300000"
+      CARHMS_SCHEDULER_INITIAL_DELAY_MS: "300000"
+      TZ: America/Toronto
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    networks: [carhms]
+    ports:
+      - "8081:8080"   # facultatif : accès direct à l'API pour les tests (curl)
+    restart: on-failure
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    depends_on:
+      - backend
+    networks: [carhms]
+    ports:
+      - "8080:80"
+
+networks:
+  carhms:
+
+volumes:
+  carhms-pg:
