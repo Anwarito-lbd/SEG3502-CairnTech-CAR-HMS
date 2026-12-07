@@ -55,4 +55,5 @@ interface MemberFacade {
     fun getEligibility(memberId: UUID): MemberEligibility
     fun getLeaderCertification(leaderId: UUID): LeaderCertification?
     fun getSkillLevel(memberId: UUID): SkillLevel
+    fun listMembers(): List<Member>
 }

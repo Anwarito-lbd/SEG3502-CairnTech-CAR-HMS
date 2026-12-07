@@ -71,6 +71,7 @@ import seg3102.carhms.stubs.StubHikeFactory
 import seg3102.carhms.stubs.StubInvitationCodeFactory
 import seg3102.carhms.stubs.StubMemberFactory
 import seg3102.carhms.stubs.StubNotificationFactory
+import seg3102.carhms.stubs.StubPasswordHasher
 import seg3102.carhms.stubs.StubRegistrationFactory
 import seg3102.carhms.stubs.StubTrailFactory
 import seg3102.carhms.stubs.StubWeatherPort
@@ -145,7 +146,7 @@ class ContractWorld {
     val signUpForHikeUseCase: SignUpForHike = SignUpForHikeImpl(hikeFacade)
     val cancelSignUpUseCase: CancelSignUp = CancelSignUpImpl(hikeFacade)
     val browseHikesUseCase: BrowseHikes = BrowseHikesImpl(hikeFacade)
-    val registerHikerUseCase: RegisterHiker = RegisterHikerImpl(memberFacade)
+    val registerHikerUseCase: RegisterHiker = RegisterHikerImpl(memberFacade, StubPasswordHasher())
     val updateHikerUseCase: UpdateHiker = UpdateHikerImpl(memberFacade, hikeFacade)
     val cancelHikeUseCase: CancelHike = CancelHikeImpl(hikeFacade)
     val sendHikeReminderUseCase: SendHikeReminder = SendHikeReminderImpl(hikeFacade)

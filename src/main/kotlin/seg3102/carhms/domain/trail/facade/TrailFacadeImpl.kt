@@ -26,4 +26,6 @@ class TrailFacadeImpl(
 
     override fun findTrailIdsByName(name: String): Set<UUID> =
         trailRepository.findByNameContaining(name).map { it.id }.toSet()
+
+    override fun listTrails(): List<Trail> = trailRepository.findAll()
 }

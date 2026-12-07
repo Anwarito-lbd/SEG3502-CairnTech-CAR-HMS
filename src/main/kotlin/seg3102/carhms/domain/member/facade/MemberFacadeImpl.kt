@@ -230,4 +230,6 @@ class MemberFacadeImpl(
 
     override fun getSkillLevel(memberId: UUID): SkillLevel =
         findMember(memberId).skillLevel
+
+    override fun listMembers(): List<Member> = memberRepository.findAll()
 }

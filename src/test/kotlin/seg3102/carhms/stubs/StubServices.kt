@@ -2,6 +2,7 @@ package seg3102.carhms.stubs
 
 import seg3102.carhms.application.services.DomainEventPublisher
 import seg3102.carhms.application.services.EmailService
+import seg3102.carhms.application.services.PasswordHasher
 import seg3102.carhms.application.services.WeatherPort
 import seg3102.carhms.application.services.WeatherServiceUnavailableException
 import seg3102.carhms.domain.common.DomainEvent
@@ -73,4 +74,10 @@ class MutableClock(
         MutableClock(LocalDateTime.ofInstant(currentInstant, zone), zone)
 
     override fun instant(): Instant = currentInstant
+}
+
+/** Livrable 3 : hachage factice et déterministe pour les contrats (BCrypt est dans l'infrastructure). */
+class StubPasswordHasher : PasswordHasher {
+    override fun hash(rawPassword: String): String = "stub-hash:$rawPassword"
+    override fun matches(rawPassword: String, hash: String): Boolean = hash == hash(rawPassword)
 }
