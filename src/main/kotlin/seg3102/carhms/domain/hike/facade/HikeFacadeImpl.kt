@@ -289,6 +289,11 @@ class HikeFacadeImpl(
         if (hike.status == HikeStatus.CANCELLED || hike.status == HikeStatus.SUSPENDED_NO_LEADER) {
             throw DomainException("Aucun rappel ne peut être envoyé pour une randonnée annulée ou suspendue.")
         }
+        // Livrable 3 : vérifié avant l'envoi, sinon un second déclenchement renvoyait les courriels
+        // puis échouait seulement dans markReminderSent (les courriels ne sont pas annulés par la transaction)
+        if (hike.reminderSentAt != null) {
+            throw DomainException("Le rappel J-1 a déjà été envoyé pour cette randonnée.")
+        }
         return processReminderForHike(hike)
     }
 
