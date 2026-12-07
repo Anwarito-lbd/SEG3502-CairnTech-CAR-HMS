@@ -35,7 +35,7 @@
 
 **Lecteurs visés.** Le corps enseignant et les correcteurs du cours SEG 3502, la dirigeante du Club Cairn (Mme Ava Kami) ainsi que l'équipe de maintenance bénévole (M. Rio Valden).
 
-**Résumé.** Le domaine métier est structuré autour de cinq sous-domaines opérationnels (`hike`, `trail`, `member`, `identity`, `notification`) communiquant exclusivement par identifiants UUID et façades ; les neuf cas d'utilisation requis (UC01 à UC09, incluant l'ouverture de compte dans UC06) sont modélisés en niveaux 1 et 2, implémentés en Kotlin et vérifiés par 30 scénarios Cucumber exécutés via `./gradlew test` et GitHub Actions (TDD).
+**Résumé.** Le domaine métier est structuré autour de cinq sous-domaines opérationnels (`hike`, `trail`, `member`, `identity`, `notification`) communiquant exclusivement par identifiants UUID et façades ; les neuf cas d'utilisation requis (UC01 à UC09, incluant l'ouverture de compte dans UC06) sont modélisés en niveaux 1 et 2, implémentés en Kotlin et vérifiés par 30 scénarios Cucumber (182 étapes) exécutés via `./gradlew test` et GitHub Actions (TDD).
 
 ---
 
@@ -1101,7 +1101,7 @@ Conformément aux consignes du cours SEG 3502 et aux recommandations de déclara
   - **Comment nous avons vérifié le résultat :**
     1. Relecture des classes, méthodes, invariants et événements Kotlin pour confirmer leur correspondance exacte avec nos diagrammes de classes et de séquence.
     2. Vérification en local et sur GitHub Actions de la phase rouge TDD (compilation réussie, échec de la totalité des 30 contrats Cucumber lorsque les cas d'utilisation sont vides).
-    3. Vérification en local (`./gradlew test`) et sur GitHub Actions de la phase verte après implémentation (30 scénarios réussis, 0 échec, 0 étape indéfinie ou ignorée).
+    3. Vérification en local (`./gradlew test`) et sur GitHub Actions de la phase verte après implémentation (30 scénarios et 182 étapes réussis, 0 échec, 0 étape indéfinie ou ignorée).
 
 ---
 
@@ -1130,5 +1130,5 @@ Le workflow `.github/workflows/contrats.yml` compile le projet Kotlin et exécut
 
 | Exécution GitHub Actions | Commit testé | Résultat | Lien |
 |---|---|---|---|
-| Première exécution (TDD — implémentations vides) | *(à compléter après Run #1)* | Échec de tous les contrats | *(en cours)* |
-| Exécution après implémentation des cas d'utilisation | *(à compléter après Run #2)* | Réussite de tous les tests | *(en cours)* |
+| Première exécution (TDD — implémentations vides) | `145098a8f4ba93ef293a2fbbc129e99861d8efd3` | Échec de tous les contrats (30/30 échecs) | https://github.com/Anwarito-lbd/SEG3502-CairnTech-CAR-HMS/actions/runs/47928281352 |
+| Exécution après implémentation des cas d'utilisation | `3522fa0b6a064a669ee3be3eb27e8ce98f9c1203` | Réussite de tous les tests (30/30 scénarios, 182 étapes) | https://github.com/Anwarito-lbd/SEG3502-CairnTech-CAR-HMS/actions/runs/47928673966 |
