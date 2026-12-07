@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440">
+  <rect width="1200" height="440" fill="#f6f1e7"/>
+  <text x="24" y="32" font-family="Georgia, serif" font-size="22" fill="#1c1915">Storyboard — S'inscrire à une randonnée (UC03)</text>
+  <g>
+    <rect x="24" y="52" width="360" height="320" rx="12" fill="#fffdf8" stroke="#e4d9c8"/>
+    <text x="40" y="84" font-family="Georgia, serif" font-size="16" fill="#1c1915">Fiche, Léa connectée</text>
+    <text x="40" y="116" font-family="sans-serif" font-size="13" fill="#1c1915">Sentier des Loups · Avancé</text>
+    <text x="40" y="140" font-family="sans-serif" font-size="13" fill="#5e584f">10 places · date limite à venir</text>
+    <rect x="40" y="168" width="300" height="110" rx="8" fill="#d7e0d4"/>
+    <circle cx="250" cy="220" r="7" fill="#c46b2c"/>
+    <rect x="40" y="296" width="140" height="30" rx="15" fill="#1f4d3a"/>
+    <text x="68" y="316" font-family="sans-serif" font-size="13" fill="#fff">S'inscrire</text>
+  </g>
+  <text x="400" y="210" font-size="28" fill="#c46b2c">→</text>
+  <g>
+    <rect x="430" y="52" width="360" height="320" rx="12" fill="#fffdf8" stroke="#e4d9c8"/>
+    <text x="446" y="90" font-family="Georgia, serif" font-size="16" fill="#1c1915">Décision du domaine</text>
+    <text x="446" y="126" font-family="sans-serif" font-size="13" fill="#1c1915">Adhésion active et niveau D ≤ L+1.</text>
+    <text x="446" y="156" font-family="sans-serif" font-size="13" fill="#1f4d3a">Place libre → Confirmée.</text>
+    <text x="446" y="186" font-family="sans-serif" font-size="13" fill="#c46b2c">Complet → liste d'attente FIFO.</text>
+    <text x="446" y="226" font-family="sans-serif" font-size="13" fill="#5e584f">Un courriel part vers Mailpit</text>
+    <text x="446" y="246" font-family="sans-serif" font-size="13" fill="#5e584f">(confirmation ou position d'attente).</text>
+  </g>
+  <text x="806" y="210" font-size="28" fill="#c46b2c">→</text>
+  <g>
+    <rect x="836" y="52" width="340" height="320" rx="12" fill="#fffdf8" stroke="#e4d9c8"/>
+    <text x="852" y="90" font-family="Georgia, serif" font-size="16" fill="#1c1915">Après coup</text>
+    <rect x="852" y="110" width="110" height="24" rx="12" fill="#efe4d2"/>
+    <text x="868" y="127" font-family="sans-serif" font-size="12" fill="#5c3b22">Confirmée</text>
+    <text x="852" y="166" font-family="sans-serif" font-size="13" fill="#1c1915">Les places restantes diminuent.</text>
+    <text x="852" y="196" font-family="sans-serif" font-size="13" fill="#1c1915">Léa peut annuler tant que la</text>
+    <text x="852" y="216" font-family="sans-serif" font-size="13" fill="#1c1915">date limite n'est pas échue.</text>
+    <text x="852" y="256" font-family="sans-serif" font-size="13" fill="#8d2f24">Un débutant sur un sentier avancé</text>
+    <text x="852" y="276" font-family="sans-serif" font-size="13" fill="#8d2f24">voit le refus du domaine.</text>
+  </g>
+  <text x="24" y="408" font-family="sans-serif" font-size="13" fill="#5e584f">1. Fiche et carte → 2. Inscription confirmée ou en attente → 3. Badge, courriel, places à jour.</text>
+</svg>
