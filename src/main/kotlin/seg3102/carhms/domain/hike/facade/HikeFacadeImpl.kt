@@ -59,7 +59,8 @@ class HikeFacadeImpl(
         title: String,
         description: String,
         schedule: HikeSchedule,
-        capacity: Capacity
+        capacity: Capacity,
+        meetingPoint: MeetingPoint?
     ): UUID {
         val now = LocalDateTime.now(clock)
         val leader = memberFacade.findMember(hikeLeaderId)
@@ -73,7 +74,9 @@ class HikeFacadeImpl(
             hikeDate = schedule.startDateTime.toLocalDate()
         )
 
-        val meetingPoint = MeetingPoint(trail.coordinates.latitude, trail.coordinates.longitude)
+        // Bonus carte : point de rassemblement choisi par l'organisateur, sinon le départ du sentier
+        val chosenMeetingPoint = meetingPoint
+            ?: MeetingPoint(trail.coordinates.latitude, trail.coordinates.longitude)
         val hike = hikeFactory.create(
             hikeLeaderId = hikeLeaderId,
             trail = trail,
@@ -81,7 +84,7 @@ class HikeFacadeImpl(
             description = description,
             schedule = schedule,
             capacity = capacity,
-            meetingPoint = meetingPoint
+            meetingPoint = chosenMeetingPoint
         )
         hike.initializeAndValidate(now)
         hikeRepository.save(hike)
@@ -402,6 +405,8 @@ class HikeFacadeImpl(
             )
         }
     }
+
+    override fun listHikes(): List<Hike> = hikeRepository.findAll()
 
     override fun getHike(hikeId: UUID): Hike =
         hikeRepository.findById(hikeId)

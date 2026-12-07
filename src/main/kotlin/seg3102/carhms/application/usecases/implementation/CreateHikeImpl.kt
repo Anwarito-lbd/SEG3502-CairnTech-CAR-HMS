@@ -5,6 +5,7 @@ import seg3102.carhms.application.usecases.CreateHike
 import seg3102.carhms.domain.hike.facade.HikeFacade
 import seg3102.carhms.domain.hike.valueobjects.Capacity
 import seg3102.carhms.domain.hike.valueobjects.HikeSchedule
+import seg3102.carhms.domain.hike.valueobjects.MeetingPoint
 import java.time.Duration
 import java.util.UUID
 
@@ -22,6 +23,11 @@ class CreateHikeImpl(
                 registrationDeadline = command.registrationDeadline,
                 duration = Duration.ofMinutes(command.plannedDurationMinutes.toLong())
             ),
-            capacity = Capacity(command.capacity)
+            capacity = Capacity(command.capacity),
+            meetingPoint = if (command.meetingPointLatitude != null && command.meetingPointLongitude != null) {
+                MeetingPoint(command.meetingPointLatitude, command.meetingPointLongitude)
+            } else {
+                null
+            }
         )
 }

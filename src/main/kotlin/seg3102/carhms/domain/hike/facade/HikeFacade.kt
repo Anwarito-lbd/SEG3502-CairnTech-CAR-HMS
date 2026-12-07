@@ -7,6 +7,7 @@ import seg3102.carhms.domain.hike.valueobjects.Capacity
 import seg3102.carhms.domain.hike.valueobjects.HikeCatalogItem
 import seg3102.carhms.domain.hike.valueobjects.HikeFilter
 import seg3102.carhms.domain.hike.valueobjects.HikeSchedule
+import seg3102.carhms.domain.hike.valueobjects.MeetingPoint
 import seg3102.carhms.domain.hike.valueobjects.SignUpOutcome
 import seg3102.carhms.domain.member.valueobjects.SkillLevel
 import seg3102.carhms.domain.notification.facade.ReminderDispatchSummary
@@ -20,7 +21,8 @@ interface HikeFacade {
         title: String,
         description: String,
         schedule: HikeSchedule,
-        capacity: Capacity
+        capacity: Capacity,
+        meetingPoint: MeetingPoint? = null
     ): UUID
 
     fun closeHike(hikeId: UUID, actor: String): Boolean
@@ -40,4 +42,6 @@ interface HikeFacade {
     fun warnMemberIfRegisteredAboveLevel(memberId: UUID, newLevel: SkillLevel)
 
     fun getHike(hikeId: UUID): Hike
+
+    fun listHikes(): List<Hike>
 }
