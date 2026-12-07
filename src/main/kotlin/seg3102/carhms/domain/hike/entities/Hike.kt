@@ -28,7 +28,8 @@ class Hike(
     closedBy: String? = null,
     cancelledById: UUID? = null,
     cancellationReason: CancellationReason? = null,
-    initialRegistrations: List<Registration> = emptyList()
+    initialRegistrations: List<Registration> = emptyList(),
+    reminderSentAt: LocalDateTime? = null
 ) {
     var status: HikeStatus = status
         private set
@@ -42,7 +43,7 @@ class Hike(
     var cancellationReason: CancellationReason? = cancellationReason
         private set
 
-    var reminderSentAt: LocalDateTime? = null
+    var reminderSentAt: LocalDateTime? = reminderSentAt
         private set
 
     private val _registrations: MutableList<Registration> = initialRegistrations.toMutableList()

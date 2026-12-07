@@ -15,5 +15,7 @@ data class RegisterHikerDto(
     val emergencyContactPhone: String,
     val skillLevel: SkillLevel = SkillLevel.BEGINNER,
     val liabilityWaiverAccepted: Boolean,
-    val legalGuardianName: String? = null
+    val legalGuardianName: String? = null,
+    // Livrable 3 : mot de passe en clair reçu de l'interface, haché par PasswordHasher avant d'atteindre le domaine
+    val password: String? = null
 )

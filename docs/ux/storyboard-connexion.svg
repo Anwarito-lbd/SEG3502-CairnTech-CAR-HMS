@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+  <rect width="1200" height="420" fill="#f6f1e7"/>
+  <text x="24" y="32" font-family="Georgia, serif" font-size="22" fill="#1c1915">Storyboard — Connexion (UC10)</text>
+  <g>
+    <rect x="24" y="52" width="360" height="300" rx="12" fill="#fffdf8" stroke="#e4d9c8"/>
+    <rect x="24" y="52" width="360" height="36" fill="#17281f"/>
+    <text x="40" y="75" font-family="sans-serif" font-size="13" fill="#f6f1e7">Visiteur · Se connecter</text>
+    <text x="44" y="120" font-family="Georgia, serif" font-size="18" fill="#1c1915">Randonnées ouvertes</text>
+    <rect x="44" y="140" width="320" height="48" rx="8" fill="#f3ecdf"/>
+    <text x="56" y="168" font-family="sans-serif" font-size="13" fill="#5e584f">Sentier des Loups — visible sans compte</text>
+    <text x="44" y="220" font-family="sans-serif" font-size="13" fill="#1f4d3a">Le visiteur clique « Se connecter ».</text>
+  </g>
+  <text x="400" y="200" font-size="28" fill="#c46b2c">→</text>
+  <g>
+    <rect x="430" y="52" width="360" height="300" rx="12" fill="#fffdf8" stroke="#e4d9c8"/>
+    <text x="450" y="90" font-family="Georgia, serif" font-size="18" fill="#1c1915">Se connecter</text>
+    <text x="450" y="124" font-family="sans-serif" font-size="12" fill="#5e584f">Courriel</text>
+    <rect x="450" y="132" width="300" height="26" rx="6" fill="#fff" stroke="#e4d9c8"/>
+    <text x="460" y="150" font-family="sans-serif" font-size="12" fill="#1c1915">lea@cairn.club</text>
+    <text x="450" y="178" font-family="sans-serif" font-size="12" fill="#5e584f">Mot de passe</text>
+    <rect x="450" y="186" width="300" height="26" rx="6" fill="#fff" stroke="#e4d9c8"/>
+    <text x="460" y="204" font-family="sans-serif" font-size="12" fill="#1c1915">••••••••••••</text>
+    <rect x="450" y="230" width="120" height="30" rx="15" fill="#1f4d3a"/>
+    <text x="478" y="250" font-family="sans-serif" font-size="13" fill="#fff">Entrer</text>
+    <text x="450" y="290" font-family="sans-serif" font-size="12" fill="#5e584f">Le serveur compare l'empreinte BCrypt.</text>
+  </g>
+  <text x="806" y="200" font-size="28" fill="#c46b2c">→</text>
+  <g>
+    <rect x="836" y="52" width="340" height="300" rx="12" fill="#fffdf8" stroke="#e4d9c8"/>
+    <rect x="836" y="52" width="340" height="36" fill="#17281f"/>
+    <text x="852" y="75" font-family="sans-serif" font-size="13" fill="#f6f1e7">Léa Morel · Se déconnecter</text>
+    <text x="856" y="120" font-family="Georgia, serif" font-size="18" fill="#1c1915">Session établie</text>
+    <text x="856" y="150" font-family="sans-serif" font-size="13" fill="#1c1915">Rôle HIKER. Le catalogue met en avant</text>
+    <text x="856" y="170" font-family="sans-serif" font-size="13" fill="#1c1915">les sorties compatibles avec son niveau.</text>
+    <text x="856" y="210" font-family="sans-serif" font-size="13" fill="#1f4d3a">Profil et inscription sont accessibles.</text>
+    <text x="856" y="250" font-family="sans-serif" font-size="13" fill="#8d2f24">Un mauvais mot de passe reste sur le formulaire.</text>
+  </g>
+  <text x="24" y="390" font-family="sans-serif" font-size="13" fill="#5e584f">1. Arrivée anonyme → 2. Saisie du courriel et du mot de passe → 3. Session et navigation selon le rôle.</text>
+</svg>

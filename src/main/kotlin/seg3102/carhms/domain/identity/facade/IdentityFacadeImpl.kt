@@ -97,4 +97,10 @@ class IdentityFacadeImpl(
 
     override fun findFirstAdmin(): Account? =
         accountRepository.findAll().firstOrNull { it.active && it.hasRole(Role.ADMIN) }
+
+    override fun findAccountByEmail(email: String): Account? =
+        accountRepository.findByEmail(email.trim())
+
+    override fun findAccountByMemberId(memberId: UUID): Account? =
+        accountRepository.findByMemberId(memberId)
 }

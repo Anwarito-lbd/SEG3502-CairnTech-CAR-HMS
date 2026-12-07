@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440">
+  <rect width="1200" height="440" fill="#f6f1e7"/>
+  <text x="24" y="32" font-family="Georgia, serif" font-size="22" fill="#1c1915">Storyboard — Créer une randonnée (UC01 + carte)</text>
+  <g>
+    <rect x="24" y="52" width="360" height="320" rx="12" fill="#fffdf8" stroke="#e4d9c8"/>
+    <text x="40" y="84" font-family="Georgia, serif" font-size="16" fill="#1c1915">Formulaire organisateur</text>
+    <text x="40" y="112" font-family="sans-serif" font-size="12" fill="#5e584f">Sentier des Loups · titre · début</text>
+    <text x="40" y="132" font-family="sans-serif" font-size="12" fill="#5e584f">durée · date limite · capacité</text>
+    <rect x="40" y="150" width="300" height="150" rx="8" fill="#d7e0d4"/>
+    <polyline points="60,270 120,230 180,250 250,200 310,220" fill="none" stroke="#1f4d3a" stroke-width="4"/>
+    <text x="40" y="322" font-family="sans-serif" font-size="12" fill="#1c1915">Le tracé CCN s'affiche dès le choix du sentier.</text>
+  </g>
+  <text x="400" y="210" font-size="28" fill="#c46b2c">→</text>
+  <g>
+    <rect x="430" y="52" width="360" height="320" rx="12" fill="#fffdf8" stroke="#e4d9c8"/>
+    <text x="446" y="84" font-family="Georgia, serif" font-size="16" fill="#1c1915">Clic sur la carte</text>
+    <rect x="446" y="104" width="320" height="180" rx="8" fill="#d7e0d4"/>
+    <polyline points="470,250 540,210 610,230 700,180" fill="none" stroke="#1f4d3a" stroke-width="4"/>
+    <circle cx="640" cy="190" r="8" fill="#c46b2c" stroke="#fff" stroke-width="2"/>
+    <text x="446" y="314" font-family="sans-serif" font-size="12" fill="#1c1915">Le point de rencontre (latitude, longitude)</text>
+    <text x="446" y="334" font-family="sans-serif" font-size="12" fill="#1c1915">est enregistré avec la randonnée.</text>
+  </g>
+  <text x="806" y="210" font-size="28" fill="#c46b2c">→</text>
+  <g>
+    <rect x="836" y="52" width="340" height="320" rx="12" fill="#fffdf8" stroke="#e4d9c8"/>
+    <text x="852" y="84" font-family="Georgia, serif" font-size="16" fill="#1c1915">Fiche OPEN</text>
+    <text x="852" y="116" font-family="sans-serif" font-size="13" fill="#1c1915">Statut Ouverte, places disponibles.</text>
+    <text x="852" y="146" font-family="sans-serif" font-size="13" fill="#8d2f24">Refus si la saison, la certification</text>
+    <text x="852" y="166" font-family="sans-serif" font-size="13" fill="#8d2f24">ou l'écart de 2 semaines est invalide.</text>
+    <text x="852" y="206" font-family="sans-serif" font-size="13" fill="#1f4d3a">Les autres membres voient le même</text>
+    <text x="852" y="226" font-family="sans-serif" font-size="13" fill="#1f4d3a">tracé et le même point de rencontre.</text>
+  </g>
+  <text x="24" y="408" font-family="sans-serif" font-size="13" fill="#5e584f">1. Choix du sentier CCN → 2. Point de rencontre sur la carte → 3. Randonnée ouverte, carte visible par tous.</text>
+</svg>

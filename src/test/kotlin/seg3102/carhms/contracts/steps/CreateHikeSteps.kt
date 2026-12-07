@@ -88,7 +88,9 @@ class CreateHikeSteps(private val world: ContractWorld) {
             startDateTime = LocalDateTime.parse(data["dateHeureDebut"]!!),
             plannedDurationMinutes = data["dureePrevueMinutes"]!!.toInt(),
             registrationDeadline = LocalDateTime.parse(data["dateLimiteInscription"]!!),
-            capacity = data["capacite"]!!.toInt()
+            capacity = data["capacite"]!!.toInt(),
+            meetingPointLatitude = data["pointRencontreLatitude"]?.toDouble(),
+            meetingPointLongitude = data["pointRencontreLongitude"]?.toDouble()
         )
         val id = world.createHikeUseCase.createHike(command)
         world.lastCreatedHikeId = id
@@ -160,6 +162,54 @@ class CreateHikeSteps(private val world: ContractWorld) {
         val hike = world.hikeRepository.findById(id!!)
         assertNotNull(hike, "La randonnée doit être persistée dans le dépôt.")
         assertEquals(HikeStatus.valueOf(expectedStatus), hike!!.status)
+    }
+
+    @Et("le point de rassemblement enregistré est le départ du sentier {string}")
+    fun meetingPointIsTrailStart(trailName: String) {
+        val hike = world.hikeRepository.findById(world.lastCreatedHikeId!!)!!
+        val trail = world.trailsByName[trailName]!!
+        assertEquals(trail.coordinates.latitude, hike.meetingPoint.latitude)
+        assertEquals(trail.coordinates.longitude, hike.meetingPoint.longitude)
+    }
+
+    @Et("le point de rassemblement enregistré est à la latitude {string} et à la longitude {string}")
+    fun meetingPointIs(latitudeText: String, longitudeText: String) {
+        val latitude = latitudeText.toDouble()
+        val longitude = longitudeText.toDouble()
+        val hike = world.hikeRepository.findById(world.lastCreatedHikeId!!)!!
+        assertEquals(latitude, hike.meetingPoint.latitude)
+        assertEquals(longitude, hike.meetingPoint.longitude)
+    }
+
+    @Alors("le système refuse la création car le point de rassemblement est hors des coordonnées valides")
+    fun creationRefusedInvalidMeetingPoint() {
+        assertNotNull(world.lastDomainError, "Une erreur de domaine était attendue.")
+        assertTrue(world.lastDomainError!!.message!!.contains("point de rassemblement"))
+        assertTrue(world.hikeRepository.findAll().isEmpty(), "Aucune randonnée ne doit être enregistrée.")
+    }
+
+    @Quand("Éric tente de créer une randonnée avec le point de rassemblement à la latitude {string} et à la longitude {string}")
+    fun ericTriesInvalidMeetingPoint(latitudeText: String, longitudeText: String) {
+        val latitude = latitudeText.toDouble()
+        val longitude = longitudeText.toDouble()
+        val eric = world.membersByName["Éric"]!!
+        val trail = world.trailsByName["Sentier des Loups"]!!
+        val start = LocalDateTime.of(2026, 10, 30, 9, 30)
+        val command = CreateHikeDto(
+            organizerId = eric.id,
+            trailId = trail.nccId,
+            title = "Point de rassemblement invalide",
+            description = "Test du point de rassemblement",
+            startDateTime = start,
+            plannedDurationMinutes = 120,
+            registrationDeadline = start.minusDays(5),
+            capacity = 10,
+            meetingPointLatitude = latitude,
+            meetingPointLongitude = longitude
+        )
+        world.captureDomainError {
+            world.createHikeUseCase.createHike(command)
+        }
     }
 
     @Et("un identifiant unique lui est attribué")

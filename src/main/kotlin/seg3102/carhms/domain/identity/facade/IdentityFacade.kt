@@ -16,4 +16,6 @@ interface IdentityFacade {
     fun assignRole(memberId: UUID, role: Role)
     fun isAdmin(actorId: UUID): Boolean
     fun findFirstAdmin(): Account?
+    fun findAccountByEmail(email: String): Account?
+    fun findAccountByMemberId(memberId: UUID): Account?
 }

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720">
+  <rect width="1100" height="720" fill="#f6f1e7"/>
+  <text x="36" y="36" font-family="Georgia, serif" font-size="22" fill="#1c1915">Maquette — coquille CAR-HMS</text>
+  <text x="36" y="58" font-family="sans-serif" font-size="13" fill="#5e584f">Catalogue public : liste des randonnées ouvertes et carte du sentier sélectionné.</text>
+  <rect x="36" y="78" width="1028" height="56" rx="8" fill="#17281f"/>
+  <text x="56" y="112" font-family="Georgia, serif" font-size="20" fill="#f6f1e7">Cairn</text>
+  <text x="150" y="112" font-family="sans-serif" font-size="14" fill="#efe7da">Randonnées</text>
+  <text x="270" y="112" font-family="sans-serif" font-size="14" fill="#efe7da">Créer</text>
+  <text x="340" y="112" font-family="sans-serif" font-size="14" fill="#efe7da">Profil</text>
+  <rect x="860" y="94" width="80" height="26" rx="13" fill="none" stroke="#f6f1e7"/>
+  <text x="872" y="112" font-family="sans-serif" font-size="12" fill="#f6f1e7">Connexion</text>
+  <text x="48" y="158" font-family="sans-serif" font-size="11" fill="#c46b2c">1. En-tête : marque, navigation selon le rôle, session</text>
+  <rect x="36" y="176" width="620" height="64" rx="8" fill="#fffdf8" stroke="#e4d9c8"/>
+  <text x="52" y="204" font-family="sans-serif" font-size="13" fill="#5e584f">Sentier</text>
+  <rect x="52" y="210" width="150" height="18" fill="#f3ecdf"/>
+  <text x="220" y="204" font-family="sans-serif" font-size="13" fill="#5e584f">Date</text>
+  <rect x="220" y="210" width="120" height="18" fill="#f3ecdf"/>
+  <text x="360" y="204" font-family="sans-serif" font-size="13" fill="#5e584f">Difficulté</text>
+  <rect x="360" y="210" width="140" height="18" fill="#f3ecdf"/>
+  <rect x="530" y="196" width="100" height="28" rx="14" fill="#1f4d3a"/>
+  <text x="552" y="214" font-family="sans-serif" font-size="13" fill="#fff">Filtrer</text>
+  <text x="48" y="262" font-family="sans-serif" font-size="11" fill="#c46b2c">2. Filtres du cas « Parcourir les randonnées »</text>
+  <rect x="36" y="278" width="400" height="390" rx="12" fill="#fffdf8" stroke="#e4d9c8"/>
+  <text x="52" y="308" font-family="Georgia, serif" font-size="16" fill="#1c1915">Sentier des Loups</text>
+  <text x="52" y="330" font-family="sans-serif" font-size="12" fill="#5e584f">Avancé · 14 déc. 09:30 · Éric Lavoie · 10 places</text>
+  <rect x="52" y="346" width="352" height="70" rx="8" fill="#f6f1e7" stroke="#1f4d3a"/>
+  <text x="66" y="374" font-family="sans-serif" font-size="13" fill="#1c1915">Carte sélectionnée — titre, sentier, places</text>
+  <text x="66" y="394" font-family="sans-serif" font-size="12" fill="#1f4d3a">Voir la fiche</text>
+  <rect x="52" y="430" width="352" height="70" rx="8" fill="#fff" stroke="#e4d9c8"/>
+  <text x="66" y="470" font-family="sans-serif" font-size="13" fill="#5e584f">Autre randonnée ouverte</text>
+  <text x="48" y="688" font-family="sans-serif" font-size="11" fill="#c46b2c">3. Liste chronologique</text>
+  <rect x="456" y="278" width="608" height="390" rx="12" fill="#fffdf8" stroke="#e4d9c8"/>
+  <text x="476" y="308" font-family="Georgia, serif" font-size="16" fill="#1c1915">Tracé et point de rencontre</text>
+  <rect x="476" y="324" width="568" height="320" rx="10" fill="#d7e0d4"/>
+  <polyline points="520,580 600,520 690,540 780,470 900,500 980,430" fill="none" stroke="#1f4d3a" stroke-width="5"/>
+  <circle cx="860" cy="430" r="9" fill="#c46b2c" stroke="#fff" stroke-width="2"/>
+  <text x="876" y="426" font-family="sans-serif" font-size="12" fill="#1c1915">Point de rencontre</text>
+  <text x="476" y="688" font-family="sans-serif" font-size="11" fill="#c46b2c">4. Carte Leaflet / OpenStreetMap (adaptateur hors domaine)</text>
+</svg>

@@ -14,5 +14,12 @@ data class HikeSummaryDto(
     val startDateTime: LocalDateTime,
     val difficulty: DifficultyLevel,
     val remainingSeats: Int,
-    val status: HikeStatus
+    val status: HikeStatus,
+    // Champs ajoutés au livrable 3 pour les écrans de gestion (facultatifs pour le catalogue public)
+    val trailId: String? = null,
+    val meetingLatitude: Double? = null,
+    val meetingLongitude: Double? = null,
+    val registrationDeadline: LocalDateTime? = null,
+    val capacity: Int? = null,
+    val reminderSent: Boolean = false
 )
