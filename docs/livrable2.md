@@ -286,7 +286,7 @@ classDiagram
 |---|---|
 | `Member` | Entité / Racine d'agrégat (`<<AggregateRoot>>`) |
 | `LeaderCertification` | Entité interne (`<<Entity>>`) |
-| `Address`, `EmergencyContact`, `LegalGuardian`, `LiabilityWaiver` | Objets-valeurs (`<<ValueObject>>`) |
+| `Address`, `EmergencyContact`, `LegalGuardian`, `LiabilityWaiver`, `MemberEligibility` | Objets-valeurs (`<<ValueObject>>`) |
 | `MembershipStatus`, `SkillLevel` | Énumérations (`<<enumeration>>` / objets-valeurs) |
 | `MemberFacade`, `MemberFactory`, `CertificationFactory`, `MemberRepository`, `MemberRegistrationPolicy` | Éléments tactiques (`domain.member`) |
 
@@ -303,10 +303,11 @@ classDiagram
             +String phone
             +MembershipStatus status
             +SkillLevel skillLevel
-            +updateProfile()
-            +updateMembershipStatus()
-            +assignCertification()
+            +updateProfile() Boolean
+            +updateMembershipStatus(newStatus)
+            +assignCertification(certification)
             +isActive() Boolean
+            +fullName() String
         }
         class Address {
             <<ValueObject>>
@@ -334,6 +335,7 @@ classDiagram
             +LocalDate issuedAt
             +LocalDate expiresAt
             +SkillLevel maximumLevel
+            +UUID? approvedBy
             +isValidOn(date) Boolean
         }
     }
@@ -360,6 +362,8 @@ classDiagram
     LeaderCertification "0..*" --> "1" SkillLevel
 ```
 
+**Invariants maintenus par `Member` et `LeaderCertification` :** prénom, nom, téléphone, adresse (rue non vide) et contact d'urgence (nom et téléphone non vides) obligatoires ; courriel valide et unique ; acceptation de la décharge de responsabilité (`LiabilityWaiver`) obligatoire à l'inscription ; date de naissance non future et tuteur légal (`LegalGuardian`) obligatoire pour tout membre mineur (< 18 ans) ; au plus une certification courante par membre (HM03) dont le numéro est non vide et `expiresAt` strictement postérieure à `issuedAt` (et non expirée lors de son attribution par un administrateur) ; modification du statut d'adhésion et attribution de certification réservées à un administrateur.
+
 ### 5.4 Sous-domaine générique : `identity` (Manassé)
 
 Le compte utilisateur (`Account`) est séparé du membre et le référence par `memberId`. Le code d'invitation (`InvitationCode`) constitue un agrégat indépendant.
@@ -382,6 +386,7 @@ classDiagram
             +Boolean active
             +activate()
             +assignRole(role)
+            +hasRole(role) Boolean
         }
         class PasswordHash {
             <<ValueObject>>
@@ -410,6 +415,8 @@ classDiagram
     Account "0..*" --> "1..*" Role
 ```
 
+**Invariants maintenus par `Account` et `InvitationCode` :** séparation stricte entre profil personnel (`Member`) et authentification (`Account`), reliés uniquement par `memberId` (HM07) avec au plus un compte par membre (HM02) et unicité du courriel ; courriel valide et empreinte `PasswordHash` non vide obligatoires ; tout `Account` doit détenir au moins un `Role` (`HIKER` attribué par défaut à l'ouverture, `HIKE_LEADER` ajouté lors de la certification) ; un `InvitationCode` possède un code non vide lié à un courriel valide (comparaison insensible à la casse), est à usage unique (`used` passe irréversiblement de `false` à `true`) et toute tentative de réutilisation lève une `DomainException` (HM04).
+
 ### 5.5 Sous-domaine générique : `notification` (Manassé)
 
 `Notification` est modélisée comme racine d'agrégat indépendante référençant le destinataire (`recipientId`) et facultativement la randonnée (`hikeId`) par identifiants UUID.
@@ -433,7 +440,7 @@ classDiagram
             +NotificationStatus status
             +LocalDateTime createdAt
             +LocalDateTime? sentAt
-            +markAsSent()
+            +markAsSent(sentTime)
             +markAsFailed()
         }
         class EmailMessage {
@@ -447,6 +454,7 @@ classDiagram
             +LocalDateTime forecastAt
             +Boolean rainExpected
             +Boolean snowExpected
+            +String summary
             +hasWarning() Boolean
         }
     }
@@ -472,6 +480,8 @@ classDiagram
     Notification "0..*" --> "1" NotificationType
     Notification "0..*" --> "1" NotificationStatus
 ```
+
+**Invariants maintenus par `Notification` :** identifiant `UUID` propre, statut initial `PENDING` avec `sentAt = null`, transition vers `SENT` (horodatant `sentAt`) ou vers `FAILED` (conservant `sentAt = null`) suivie de la publication de `NotificationSent` ou `NotificationFailed` après persistance (HM06, HM08) ; `hikeId` facultatif (`0..1`) pour permettre des notifications indépendantes d'une randonnée (HM09) ; `EmailMessage` exige un courriel destinataire valide ainsi qu'un objet et un corps non vides ; `WeatherForecast.hasWarning()` est vrai dès que `rainExpected` ou `snowExpected` est vrai, tandis qu'une indisponibilité du service météo n'empêche jamais l'envoi du rappel.
 
 ### 5.6 Frontières des agrégats et vue d'intégration globale (Anwar & Manassé)
 
@@ -851,6 +861,7 @@ sequenceDiagram
     MF-->>F: member
     F->>R: save(member)
     F->>I: openAccount(memberId, email, passwordHash, code)
+    Note over F,R: En cas d'échec de openAccount, suppression compensatoire deleteById(member.id) (HM10)
     I-->>F: accountId
     F->>E: publish(MemberRegistered)
     F-->>F: retourner memberId
@@ -956,6 +967,7 @@ sequenceDiagram
     else Attribution de certification par administrateur
         F->>I: isAdmin(approvedBy)
         I-->>F: true
+        Note over F: vérifie expiresAt >= today et expiresAt > issuedAt
         F->>CF: create(number, issuedAt, expiresAt, maxLevel, approvedBy)
         CF-->>F: certification
         F->>M: assignCertification(certification)
