@@ -35,7 +35,7 @@
 
 **Lecteurs visés.** Le corps enseignant et les correcteurs du cours SEG 3502, la dirigeante du Club Cairn (Mme Ava Kami) ainsi que l'équipe de maintenance bénévole (M. Rio Valden).
 
-**Résumé.** Le domaine métier est structuré autour de cinq sous-domaines opérationnels (`hike`, `trail`, `member`, `identity`, `notification`) communiquant exclusivement par identifiants UUID et façades ; les neuf cas d'utilisation requis (UC01 à UC09, incluant l'ouverture de compte dans UC06) sont modélisés en niveaux 1 et 2, implémentés en Kotlin et vérifiés par 30 scénarios Cucumber (182 étapes) exécutés via `./gradlew test` et GitHub Actions (TDD).
+**Résumé.** Le domaine métier est structuré autour de cinq sous-domaines opérationnels (`hike`, `trail`, `member`, `identity`, `notification`) communiquant exclusivement par identifiants UUID et façades ; les neuf cas d'utilisation requis (UC01 à UC09, incluant l'ouverture de compte dans UC06) sont modélisés en niveaux 1 et 2, implémentés en Kotlin et vérifiés par 30 scénarios Cucumber (182 étapes) ainsi que 15 tests unitaires de domaine exécutés via `./gradlew test` et GitHub Actions (TDD).
 
 ---
 
@@ -44,7 +44,7 @@
 | Membre | Rôles principaux | Tâches effectuées pour le livrable 2 | Heures | Part |
 |---|---|---|---|---|
 | **Anwar** (`Anwarito-lbd`) | Architecte du domaine (Cœur & Sentiers) et intégration | Conception complète des sous-domaines `hike` et `trail` (diagrammes de classes, agrégats, invariants) ; formulation des hypothèses H01–H09 ; diagrammes de séquence niveaux 1 et 2 pour UC01, UC02, UC03, UC04, UC08 et UC09 ; harmonisation des frontières, pilotage de l'implémentation Kotlin, des contrats Cucumber et du workflow CI/TDD GitHub Actions. | ~25 h | 50 % |
-| **Manassé** (`mxnsbiaya`) | Architecte du domaine (Membres, Identité & Notifications) et AQ | Conception complète des sous-domaines `member`, `identity` et `notification` (diagrammes de classes, agrégats, événements) ; formulation des hypothèses HM01–HM10 ; diagrammes de séquence niveaux 1 et 2 pour UC05, UC06 (incluant l'ouverture de compte) et UC07 ; diagramme d'intégration inter-agrégats ; validation des contrats `.feature` et relecture du rapport. | ~25 h | 50 % |
+| **Manassé** (`mxnsbiaya`) | Architecte du domaine (Membres, Identité & Notifications) et AQ | Conception complète des sous-domaines `member`, `identity` et `notification` (diagrammes de classes, agrégats, événements) ; formulation des hypothèses HM01–HM10 ; diagrammes de séquence niveaux 1 et 2 pour UC05, UC06 (incluant l'ouverture de compte) et UC07 ; diagramme d'intégration inter-agrégats ; documentation des invariants (`README.md`), tests unitaires AQ (`MemberIdentityNotificationTest.kt`), validation des contrats `.feature` et relecture du rapport. | ~25 h | 50 % |
 
 **Répartition du travail.** La conception a été réalisée sans IA par les deux membres de manière équilibrée (50 % / 50 %), chacun prenant la responsabilité complète de ses sous-domaines, hypothèses et réalisations de cas d'utilisation, suivie d'une harmonisation conjointe des interfaces (`MemberFacade`, `TrailFacade`, `NotificationFacade`, `IdentityFacade`, `HikeFacade`) et des événements de domaine.
 
@@ -54,7 +54,7 @@
 
 ### 4.1 Hypothèses reprises du livrable 1
 
-- Niveaux ordonnés strictement : `BEGINNER (1) < INTERMEDIATE (2) < ADVANCED (3) < EXPERT (4)` ; règle d'inscription $D \le L + 1$.
+- Niveaux ordonnés strictement : `BEGINNER (1) < INTERMEDIATE (2) < ADVANCED (3) < EXPERT (4)` ; règle d'inscription `D ≤ L + 1`.
 - Contrôle de certification de l'organisateur à la création (UC01) et au rappel J-1 (UC09) ; suspension `SUSPENDED_NO_LEADER` et alerte administrative si la certification est invalide à J-1.
 - Clôture automatique à l'échéance avec `LocalDateTime` dans le fuseau officiel d'Ottawa-Gatineau (`America/Toronto`).
 - À la fermeture (`CLOSED`), les inscriptions en liste d'attente passent à `WAITLIST_EXPIRED` et les membres concernés sont avisés par courriel.
@@ -95,7 +95,7 @@
 
 - **Agrégats et frontières.** Six racines d'agrégats structurent le domaine : `Hike` (contenant l'entité interne `Registration`), `Trail`, `Member` (contenant l'entité interne `LeaderCertification`), `Account`, `InvitationCode` et `Notification`. Toutes les références inter-agrégats sont exclusivement des identifiants `UUID` (`trailId`, `hikeLeaderId`, `memberId`, `recipientId`, `hikeId`).
 - **Liste d'attente dérivée.** La file d'attente FIFO n'est pas une entité distincte : elle est dérivée des `Registration` au statut `WAITLISTED` de `Hike`, triées par `registrationOrder`.
-- **Échelles `DifficultyLevel` et `SkillLevel`.** `DifficultyLevel` (dans `trail`/`hike`) et `SkillLevel` (dans `member`) partagent exactement la même échelle ordinale 1 à 4 (`BEGINNER` à `EXPERT`), permettant d'appliquer proprement $D \le L + 1$ et $\text{niveau certifié} \ge D$ sans coupler les agrégats.
+- **Échelles `DifficultyLevel` et `SkillLevel`.** `DifficultyLevel` (dans `trail`/`hike`) et `SkillLevel` (dans `member`) partagent exactement la même échelle ordinale 1 à 4 (`BEGINNER` à `EXPERT`), permettant d'appliquer proprement `D ≤ L + 1` et `niveau certifié ≥ D` sans coupler les agrégats.
 - **Façades, fabriques, dépôts et services extérieurs.** Chaque sous-domaine expose ses opérations par une façade (`HikeFacade`, `TrailFacade`, `MemberFacade`, `IdentityFacade`, `NotificationFacade`). Les fabriques et dépôts sont des interfaces dans le domaine dont les implémentations pour ce livrable sont des stubs en mémoire dans `src/test`. Les ports extérieurs (`DomainEventPublisher`, `EmailService`, `WeatherPort`) résident dans `application.services`.
 - **Portée du sous-domaine `reporting` (UC12).** Conformément à l'énoncé du livrable 2 qui exclut `Se connecter` (UC10), `Se déconnecter` (UC11) et `Générer le rapport d'utilisation des sentiers` (UC12) des réalisations, le modèle tactique du livrable 2 porte sur les cinq sous-domaines opérationnels `hike`, `trail`, `member`, `identity` et `notification`. Le sous-domaine analytique `reporting` sera branché au livrable 3 sur les données persistées de `Hike` et `Trail`.
 - **Ajustements apportés aux contrats du livrable 1.**
@@ -125,6 +125,8 @@
 | `HikeSchedule`, `Capacity`, `MeetingPoint`, `CancellationReason` | Objets-valeurs (`<<ValueObject>>`) |
 | `HikeStatus`, `RegistrationStatus`, `DifficultyLevel` | Énumérations (`<<enumeration>>` / objets-valeurs) |
 | `HikeFacade`, `HikeFactory`, `RegistrationFactory`, `HikeRepository`, `HikeEligibilityService` | Éléments tactiques (`domain.hike`) |
+
+*Figure 5.1 — Sous-domaine cœur `hike` : modèle du domaine (agrégat `Hike` et associations)*
 
 ```mermaid
 classDiagram
@@ -214,7 +216,7 @@ classDiagram
     Registration "0..*" --> "1" RegistrationStatus
 ```
 
-**Invariants maintenus par `Hike` :** capacité confirmée jamais dépassée ; statut `OPEN` à la création et `FULL` lorsque toutes les places sont prises (avant clôture) ; ordre FIFO par `registrationOrder` ; difficulté $D \le L + 1$ à l'inscription ; aucune inscription ni annulation individuelle après échéance ou fermeture ; aucun repêchage après fermeture ; annulation globale autorisée avant le départ avec motif obligatoire ; capacité strictement positive ; une seule inscription active par membre et par randonnée.
+**Invariants maintenus par `Hike` :** capacité confirmée jamais dépassée ; statut `OPEN` à la création et `FULL` lorsque toutes les places sont prises (avant clôture) ; ordre FIFO par `registrationOrder` ; difficulté `D ≤ L + 1` à l'inscription ; aucune inscription ni annulation individuelle après échéance ou fermeture ; aucun repêchage après fermeture ; annulation globale autorisée avant le départ avec motif obligatoire ; capacité strictement positive ; une seule inscription active par membre et par randonnée.
 
 ### 5.2 Sous-domaine de support : `trail` (Anwar)
 
@@ -226,6 +228,8 @@ classDiagram
 | `OpeningSeason`, `GeoCoordinates`, `ParkingInformation` | Objets-valeurs (`<<ValueObject>>`) |
 | `SurfaceType`, `DifficultyLevel` | Énumérations (`<<enumeration>>` / objets-valeurs) |
 | `TrailFacade`, `TrailFactory`, `TrailRepository` | Éléments tactiques (`domain.trail`) |
+
+*Figure 5.2 — Sous-domaine de support `trail` : modèle du domaine (agrégat `Trail` et cache CCN)*
 
 ```mermaid
 classDiagram
@@ -289,6 +293,8 @@ classDiagram
 | `Address`, `EmergencyContact`, `LegalGuardian`, `LiabilityWaiver`, `MemberEligibility` | Objets-valeurs (`<<ValueObject>>`) |
 | `MembershipStatus`, `SkillLevel` | Énumérations (`<<enumeration>>` / objets-valeurs) |
 | `MemberFacade`, `MemberFactory`, `CertificationFactory`, `MemberRepository`, `MemberRegistrationPolicy` | Éléments tactiques (`domain.member`) |
+
+*Figure 5.3 — Sous-domaine de support `member` : modèle du domaine (agrégat `Member` et certification)*
 
 ```mermaid
 classDiagram
@@ -375,6 +381,8 @@ Le compte utilisateur (`Account`) est séparé du membre et le référence par `
 | `Role` | Énumération (`<<enumeration>>` / objet-valeur) |
 | `IdentityFacade`, `AccountFactory`, `InvitationCodeFactory`, `AccountRepository`, `InvitationRepository` | Éléments tactiques (`domain.identity`) |
 
+*Figure 5.4 — Sous-domaine générique `identity` : modèle du domaine (agrégats `Account` et `InvitationCode`)*
+
 ```mermaid
 classDiagram
     namespace AgregatAccount {
@@ -427,6 +435,8 @@ classDiagram
 | `EmailMessage`, `WeatherForecast` | Objets-valeurs (`<<ValueObject>>`) |
 | `NotificationType`, `NotificationStatus` | Énumérations (`<<enumeration>>` / objets-valeurs) |
 | `NotificationFacade`, `NotificationFactory`, `NotificationRepository`, `NotificationMessageComposer` | Éléments tactiques (`domain.notification`) |
+
+*Figure 5.5 — Sous-domaine générique `notification` : modèle du domaine (agrégat `Notification` et météo)*
 
 ```mermaid
 classDiagram
@@ -487,6 +497,8 @@ classDiagram
 
 Les associations inter-agrégats sont exclusivement portées par des identifiants `UUID`, sans possession directe d'objets externes.
 
+*Figure 5.6 — Vue d'intégration globale : frontières des agrégats et références par identifiant UUID*
+
 ```mermaid
 classDiagram
     direction LR
@@ -546,12 +558,29 @@ classDiagram
 
 ### 5.7 Catalogue des événements de domaine
 
-| Sous-domaine | Événements de domaine émis après persistance |
-|---|---|
-| `hike` | `HikeCreated`, `HikeClosed`, `RegistrationWaitlistExpired`, `RegistrationConfirmed`, `RegistrationWaitlisted`, `HikeFull`, `RegistrationCancelled`, `RegistrationPromoted`, `HikeReopened`, `HikeCancelled`, `HikeSuspendedNoLeader` |
-| `member` | `MemberRegistered`, `MemberProfileUpdated`, `MembershipStatusChanged`, `SkillLevelChanged`, `LeaderCertificationAssigned` |
-| `identity` | `AccountOpened`, `InvitationCodeUsed` |
-| `notification` | `NotificationSent`, `NotificationFailed`, `ReminderSent` |
+| Sous-domaine | Événement | Changement d'état (postcondition) | Cas d'utilisation |
+|---|---|---|---|
+| `hike` | `HikeCreated` | Randonnée créée à l'état `OPEN` | UC01 |
+| `hike` | `HikeClosed` | Randonnée passée à `CLOSED` avec auteur de fermeture | UC02 |
+| `hike` | `RegistrationWaitlistExpired` | Inscription `WAITLISTED` passée à `WAITLIST_EXPIRED` | UC02 |
+| `hike` | `RegistrationConfirmed` | Inscription créée à l'état `CONFIRMED` | UC03 |
+| `hike` | `RegistrationWaitlisted` | Inscription ajoutée en file FIFO (`WAITLISTED`) | UC03 |
+| `hike` | `HikeFull` | Dernière place prise, randonnée passée à `FULL` | UC03 |
+| `hike` | `RegistrationCancelled` | Inscription active passée à `CANCELLED` | UC04, UC08 |
+| `hike` | `RegistrationPromoted` | Première inscription FIFO promue à `CONFIRMED` | UC04 |
+| `hike` | `HikeReopened` | Randonnée `FULL` rouverte à `OPEN` (file vide) | UC04 |
+| `hike` | `HikeCancelled` | Randonnée annulée globalement (`CANCELLED`) avec motif | UC08 |
+| `hike` | `HikeSuspendedNoLeader` | Randonnée suspendue (`SUSPENDED_NO_LEADER`, certification invalide à J-1) | UC09 |
+| `member` | `MemberRegistered` | Membre enregistré avec adhésion `ACTIVE` | UC06 |
+| `member` | `MemberProfileUpdated` | Profil personnel du membre mis à jour | UC07 |
+| `member` | `MembershipStatusChanged` | Statut d'adhésion modifié par un administrateur | UC07 |
+| `member` | `SkillLevelChanged` | Niveau d'habileté modifié (avec avertissement si baisse) | UC07 |
+| `member` | `LeaderCertificationAssigned` | Certification de chef de randonnée attribuée par un administrateur | UC07 |
+| `identity` | `AccountOpened` | Compte utilisateur ouvert avec rôle `HIKER` | UC06 (`openAccount`) |
+| `identity` | `InvitationCodeUsed` | Code d'invitation à usage unique marqué utilisé | UC06 (`openAccount`) |
+| `notification` | `NotificationSent` | Courriel transmis avec succès (`SENT`) | UC02, UC03, UC04, UC07, UC08, UC09 |
+| `notification` | `NotificationFailed` | Échec d'envoi de notification consigné (`FAILED`) | Tous envois |
+| `notification` | `ReminderSent` | Rappel J-1 expédié aux participants confirmés | UC09 |
 
 ---
 
@@ -559,11 +588,25 @@ classDiagram
 
 Tous les cas d'utilisation requis (UC01 à UC09, excluant UC10 Se connecter, UC11 Se déconnecter et UC12 Générer le rapport d'utilisation des sentiers) sont présentés en **Niveau 1** (interaction externe avec la couche application et les façades) et **Niveau 2** (collaboration interne des objets du domaine : façades, fabriques, dépôts, agrégats, services et publication d'événements).
 
+| Cas d'utilisation | Interface (L1) | Implémentation | Événements de domaine émis |
+|---|---|---|---|
+| **UC01** Créer une randonnée | `CreateHike` | `CreateHikeImpl` | `HikeCreated` |
+| **UC02** Fermer une randonnée | `CloseHike` | `CloseHikeImpl` | `HikeClosed`, `RegistrationWaitlistExpired`, `NotificationSent` |
+| **UC03** S'inscrire à une randonnée | `SignUpForHike` | `SignUpForHikeImpl` | `RegistrationConfirmed` ou `RegistrationWaitlisted`, `HikeFull`, `NotificationSent` |
+| **UC04** Annuler une inscription | `CancelSignUp` | `CancelSignUpImpl` | `RegistrationCancelled`, `RegistrationPromoted` ou `HikeReopened`, `NotificationSent` |
+| **UC05** Parcourir les randonnées | `BrowseHikes` | `BrowseHikesImpl` | Aucun (requête en lecture seule) |
+| **UC06** Enregistrer un randonneur (+ `openAccount`) | `RegisterHiker` | `RegisterHikerImpl` | `MemberRegistered`, `AccountOpened`, `InvitationCodeUsed` |
+| **UC07** Mettre à jour un randonneur | `UpdateHiker` | `UpdateHikerImpl` | `MemberProfileUpdated`, `SkillLevelChanged`, `MembershipStatusChanged`, `LeaderCertificationAssigned`, `NotificationSent` |
+| **UC08** Annuler une randonnée | `CancelHike` | `CancelHikeImpl` | `HikeCancelled`, `RegistrationCancelled`, `NotificationSent` |
+| **UC09** Envoyer un rappel de randonnée | `SendHikeReminder` | `SendHikeReminderImpl` | `HikeSuspendedNoLeader` ou (`NotificationSent`, `ReminderSent`) |
+
 ### 6.1 UC01 — Créer une randonnée (Anwar)
 
 Vérifie la certification active à la date du départ, le niveau maximal, l'autorisation et la saison d'ouverture du sentier CCN ainsi que la fenêtre de 2 semaines de la date limite.
 
 #### Niveau 1 — Interaction externe
+
+*UC01 — Créer une randonnée, réalisation de niveau 1*
 
 ```mermaid
 sequenceDiagram
@@ -578,6 +621,8 @@ sequenceDiagram
 ```
 
 #### Niveau 2 — Réalisation interne
+
+*UC01 — Créer une randonnée, réalisation de niveau 2*
 
 ```mermaid
 sequenceDiagram
@@ -614,6 +659,8 @@ Fige les inscriptions confirmées, consigne le déclencheur (`closedBy`) et fait
 
 #### Niveau 1 — Interaction externe
 
+*UC02 — Fermer une randonnée, réalisation de niveau 1*
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -627,6 +674,8 @@ sequenceDiagram
 ```
 
 #### Niveau 2 — Réalisation interne
+
+*UC02 — Fermer une randonnée, réalisation de niveau 2*
 
 ```mermaid
 sequenceDiagram
@@ -658,9 +707,11 @@ sequenceDiagram
 
 ### 6.3 UC03 — S'inscrire à une randonnée (Anwar)
 
-Contrôle l'adhésion `ACTIVE`, la règle $D \le L + 1$, le statut `OPEN`/`FULL` et l'échéance. Crée une inscription confirmée ou en liste d'attente FIFO.
+Contrôle l'adhésion `ACTIVE`, la règle `D ≤ L + 1`, le statut `OPEN`/`FULL` et l'échéance. Crée une inscription confirmée ou en liste d'attente FIFO.
 
 #### Niveau 1 — Interaction externe
+
+*UC03 — S'inscrire à une randonnée, réalisation de niveau 1*
 
 ```mermaid
 sequenceDiagram
@@ -675,6 +726,8 @@ sequenceDiagram
 ```
 
 #### Niveau 2 — Réalisation interne
+
+*UC03 — S'inscrire à une randonnée, réalisation de niveau 2*
 
 ```mermaid
 sequenceDiagram
@@ -721,6 +774,8 @@ Annule l'inscription active avant la date limite. Si une place confirmée est li
 
 #### Niveau 1 — Interaction externe
 
+*UC04 — Annuler une inscription, réalisation de niveau 1*
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -734,6 +789,8 @@ sequenceDiagram
 ```
 
 #### Niveau 2 — Réalisation interne
+
+*UC04 — Annuler une inscription, réalisation de niveau 2*
 
 ```mermaid
 sequenceDiagram
@@ -772,9 +829,11 @@ sequenceDiagram
 
 ### 6.5 UC05 — Parcourir les randonnées (Manassé)
 
-Consultation en lecture seule des randonnées ouvertes (`OPEN` et `FULL`), avec filtrage par nom de sentier, date, difficulté et compatibilité au niveau du randonneur connecté ($D \le L + 1$). Aucune fabrique, sauvegarde ni événement de changement d'état.
+Consultation en lecture seule des randonnées ouvertes (`OPEN` et `FULL`), avec filtrage par nom de sentier, date, difficulté et compatibilité au niveau du randonneur connecté (`D ≤ L + 1`). Aucune fabrique, sauvegarde ni événement de changement d'état.
 
 #### Niveau 1 — Interaction externe
+
+*UC05 — Parcourir les randonnées, réalisation de niveau 1*
 
 ```mermaid
 sequenceDiagram
@@ -789,6 +848,8 @@ sequenceDiagram
 ```
 
 #### Niveau 2 — Réalisation interne
+
+*UC05 — Parcourir les randonnées, réalisation de niveau 2*
 
 ```mermaid
 sequenceDiagram
@@ -827,6 +888,8 @@ Vérifie le code d'invitation, les informations obligatoires, la décharge de re
 
 #### Niveau 1 — Interaction externe
 
+*UC06 — Enregistrer un randonneur, réalisation de niveau 1*
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -840,6 +903,8 @@ sequenceDiagram
 ```
 
 #### Niveau 2 — Réalisation interne
+
+*UC06 — Enregistrer un randonneur, réalisation de niveau 2*
 
 ```mermaid
 sequenceDiagram
@@ -871,6 +936,8 @@ sequenceDiagram
 
 ##### Niveau 1 — Interaction externe
 
+*UC06b — Ouvrir un compte (`openAccount`), réalisation de niveau 1*
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -884,6 +951,8 @@ sequenceDiagram
 ```
 
 ##### Niveau 2 — Réalisation interne
+
+*UC06b — Ouvrir un compte (`openAccount`), réalisation de niveau 2*
 
 ```mermaid
 sequenceDiagram
@@ -922,6 +991,8 @@ Couvre les trois opérations de l'interface `UpdateHiker` : mise à jour du prof
 
 #### Niveau 1 — Interaction externe
 
+*UC07 — Mettre à jour un randonneur, réalisation de niveau 1*
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -939,6 +1010,8 @@ sequenceDiagram
 ```
 
 #### Niveau 2 — Réalisation interne
+
+*UC07 — Mettre à jour un randonneur, réalisation de niveau 2*
 
 ```mermaid
 sequenceDiagram
@@ -987,6 +1060,8 @@ Permet l'annulation globale avant le départ (même après fermeture) par l'orga
 
 #### Niveau 1 — Interaction externe
 
+*UC08 — Annuler une randonnée, réalisation de niveau 1*
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -1000,6 +1075,8 @@ sequenceDiagram
 ```
 
 #### Niveau 2 — Réalisation interne
+
+*UC08 — Annuler une randonnée, réalisation de niveau 2*
 
 ```mermaid
 sequenceDiagram
@@ -1039,6 +1116,8 @@ sequenceDiagram
 
 #### Niveau 1 — Interaction externe
 
+*UC09 — Envoyer un rappel de randonnée, réalisation de niveau 1*
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -1052,6 +1131,8 @@ sequenceDiagram
 ```
 
 #### Niveau 2 — Réalisation interne
+
+*UC09 — Envoyer un rappel de randonnée, réalisation de niveau 2*
 
 ```mermaid
 sequenceDiagram
@@ -1103,7 +1184,7 @@ Conformément aux consignes du cours SEG 3502 et aux recommandations de déclara
 
 - **Conception (sections 4, 5 et 6 — strictement sans IA) :** Aucun outil d'IA générative n'a été utilisé pour concevoir le modèle du domaine, les agrégats, les hypothèses, les décisions de conception ni les réalisations de cas d'utilisation. Anwar a conçu intégralement les sous-domaines `hike` et `trail`, les hypothèses H01–H09 et les diagrammes de séquence UC01, UC02, UC03, UC04, UC08 et UC09. Manassé a conçu intégralement les sous-domaines `member`, `identity` et `notification`, les hypothèses HM01–HM10, les événements correspondants, le diagramme d'intégration global et les diagrammes de séquence UC05, UC06 (avec ouverture de compte) et UC07.
 - **Implémentation et intégration continue (sections 2 et 3 de l'énoncé — IA autorisée) :**
-  - **Outil et modèle utilisés :** Google Antigravity avec le modèle **Gemini 4** (utilisé le 7 décembre 2026).
+  - **Outil et modèle utilisés :** Google Antigravity (assistant de codage IA basé sur la famille de modèles Gemini ; le numéro de version exact du modèle n'est pas affiché par l'interface, utilisé le 7 décembre 2026).
   - **Parties concernées :**
     1. Implémentation Kotlin du modèle du domaine dans `src/main/kotlin/seg3102/carhms/domain/` (`hike`, `trail`, `member`, `identity`, `notification`, `common`) et des interfaces de services externes dans `src/main/kotlin/seg3102/carhms/application/services/`.
     2. Implémentation des neuf commandes d'application dans `src/main/kotlin/seg3102/carhms/application/usecases/implementation/`.
@@ -1144,3 +1225,5 @@ Le workflow `.github/workflows/contrats.yml` compile le projet Kotlin et exécut
 |---|---|---|---|
 | Première exécution (TDD — implémentations vides) | `145098a8f4ba93ef293a2fbbc129e99861d8efd3` | Échec de tous les contrats (30/30 échecs) | https://github.com/Anwarito-lbd/SEG3502-CairnTech-CAR-HMS/actions/runs/47928281352 |
 | Exécution après implémentation des cas d'utilisation | `3522fa0b6a064a669ee3be3eb27e8ce98f9c1203` | Réussite de tous les tests (30/30 scénarios, 182 étapes) | https://github.com/Anwarito-lbd/SEG3502-CairnTech-CAR-HMS/actions/runs/47928673966 |
+
+L'exécution la plus récente (incluant les tests unitaires complémentaires `MemberIdentityNotificationTest` et les mises à jour documentaires) est consultable directement dans l'onglet [Actions](https://github.com/Anwarito-lbd/SEG3502-CairnTech-CAR-HMS/actions) du dépôt.
