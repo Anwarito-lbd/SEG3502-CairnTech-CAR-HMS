@@ -1,0 +1,45 @@
+name: Contrats Cucumber (TDD)
+
+# Déclenchement manuel uniquement depuis l'onglet Actions (aucune exécution automatique sur push).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contrats:
+    name: Compiler et exécuter les contrats Cucumber
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer le JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Configurer Gradle (cache)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Rendre le wrapper exécutable
+        run: chmod +x gradlew
+
+      - name: Exécuter les contrats Cucumber (./gradlew test)
+        run: ./gradlew test --no-daemon
+        timeout-minutes: 10
+
+      - name: Publier les rapports de tests
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports-contrats
+          path: |
+            build/reports/tests/test
+            build/reports/cucumber
+            build/test-results/test
+          retention-days: 30
