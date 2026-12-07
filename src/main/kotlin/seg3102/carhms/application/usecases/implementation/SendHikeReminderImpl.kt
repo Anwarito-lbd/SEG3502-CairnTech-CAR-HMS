@@ -9,6 +9,12 @@ class SendHikeReminderImpl(
     private val hikeFacade: HikeFacade
 ) : SendHikeReminder {
     override fun sendHikeReminder(command: SendHikeReminderDto): ReminderResultDto {
-        throw UnsupportedOperationException("Cas d'utilisation SendHikeReminder non encore implémenté (TDD).")
+        val summary = hikeFacade.sendHikeReminder(command.hikeId)
+        return ReminderResultDto(
+            hikeId = summary.hikeId,
+            emailsSentCount = summary.emailsSentCount,
+            weatherWarningIncluded = summary.weatherWarningIncluded,
+            weatherForecastSummary = summary.weatherForecastSummary
+        )
     }
 }

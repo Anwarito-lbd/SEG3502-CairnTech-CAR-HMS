@@ -8,6 +8,10 @@ class CancelSignUpImpl(
     private val hikeFacade: HikeFacade
 ) : CancelSignUp {
     override fun cancelSignUp(command: CancelSignUpDto): Boolean {
-        throw UnsupportedOperationException("Cas d'utilisation CancelSignUp non encore implémenté (TDD).")
+        hikeFacade.cancelSignUp(
+            hikeId = command.hikeId,
+            memberId = command.hikerId
+        )
+        return true
     }
 }

@@ -4,11 +4,30 @@ import seg3102.carhms.application.dtos.queries.BrowseHikesQueryDto
 import seg3102.carhms.application.dtos.queries.HikeSummaryDto
 import seg3102.carhms.application.usecases.BrowseHikes
 import seg3102.carhms.domain.hike.facade.HikeFacade
+import seg3102.carhms.domain.hike.valueobjects.HikeFilter
 
 class BrowseHikesImpl(
     private val hikeFacade: HikeFacade
 ) : BrowseHikes {
     override fun browseHikes(query: BrowseHikesQueryDto): List<HikeSummaryDto> {
-        throw UnsupportedOperationException("Cas d'utilisation BrowseHikes non encore implémenté (TDD).")
+        val filter = HikeFilter(
+            trailName = query.trailName,
+            date = query.date,
+            difficulty = query.difficulty,
+            connectedMemberId = query.connectedHikerId
+        )
+        return hikeFacade.browseHikes(filter).map { item ->
+            HikeSummaryDto(
+                id = item.id,
+                title = item.title,
+                description = item.description,
+                trailName = item.trailName,
+                organizerName = item.organizerName,
+                startDateTime = item.startDateTime,
+                difficulty = item.difficulty,
+                remainingSeats = item.remainingSeats,
+                status = item.status
+            )
+        }
     }
 }
