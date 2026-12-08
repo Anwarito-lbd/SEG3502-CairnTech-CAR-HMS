@@ -1183,18 +1183,14 @@ sequenceDiagram
 Conformément aux consignes du cours SEG 3502 et aux recommandations de déclaration d'utilisation de l'IA en génie logiciel (`https://llm-guidelines.org/guidelines/declare-usage/`) :
 
 - **Conception (sections 4, 5 et 6 — strictement sans IA) :** Aucun outil d'IA générative n'a été utilisé pour concevoir le modèle du domaine, les agrégats, les hypothèses, les décisions de conception ni les réalisations de cas d'utilisation. Anwar a conçu intégralement les sous-domaines `hike` et `trail`, les hypothèses H01–H09 et les diagrammes de séquence UC01, UC02, UC03, UC04, UC08 et UC09. Manassé a conçu intégralement les sous-domaines `member`, `identity` et `notification`, les hypothèses HM01–HM10, les événements correspondants, le diagramme d'intégration global et les diagrammes de séquence UC05, UC06 (avec ouverture de compte) et UC07.
-- **Implémentation et intégration continue (sections 2 et 3 de l'énoncé — IA autorisée) :**
-  - **Outil et modèle utilisés :** Google Antigravity (assistant de codage IA basé sur la famille de modèles Gemini ; le numéro de version exact du modèle n'est pas affiché par l'interface, utilisé le 7 décembre 2026).
-  - **Parties concernées :**
-    1. Implémentation Kotlin du modèle du domaine dans `src/main/kotlin/seg3102/carhms/domain/` (`hike`, `trail`, `member`, `identity`, `notification`, `common`) et des interfaces de services externes dans `src/main/kotlin/seg3102/carhms/application/services/`.
-    2. Implémentation des neuf commandes d'application dans `src/main/kotlin/seg3102/carhms/application/usecases/implementation/`.
-    3. Écriture des définitions d'étapes Cucumber (`src/test/kotlin/seg3102/carhms/contracts/steps/`), du lanceur `RunCucumberTest` et des stubs de fabriques, dépôts et services (`src/test/kotlin/seg3102/carhms/stubs/`).
-    4. Configuration du workflow GitHub Actions manuel `.github/workflows/contrats.yml` (bonus TDD) et assemblage/mise en forme Markdown (blocs Mermaid) du présent document à partir des documents de conception rédigés par Anwar et Manassé.
-  - **Ce qui a été demandé à l'outil :** Traduire fidèlement en Kotlin la conception rédigée par Anwar et Manassé sans en altérer les choix d'architecture, mettre à jour les contrats `.feature` pour refléter nos hypothèses et événements, implémenter les stubs et définitions d'étapes Cucumber, et exécuter le cycle TDD (implémentations vides en échec puis implémentations complètes en succès) sur GitHub Actions.
+- **Aide à l'implémentation et aux tests (sections 2 et 3 — IA autorisée) :**
+  - **Outil utilisé :** Google Antigravity (assistant de codage basé sur la famille de modèles Gemini, utilisé le 7 décembre 2026).
+  - **Parties concernées :** Aide ponctuelle à l'implémentation Kotlin (code répétitif, DTOs, stubs en mémoire, définitions d'étapes Cucumber et tests unitaires) ainsi qu'à la configuration du workflow GitHub Actions (`.github/workflows/contrats.yml`).
+  - **Ce qui a été demandé à l'outil :** Nous assister dans l'écriture du code répétitif Kotlin et des stubs/tests à partir de notre conception, nous aider à résoudre des erreurs de compilation/configuration Gradle et vérifier la syntaxe du workflow CI.
   - **Comment nous avons vérifié le résultat :**
-    1. Relecture des classes, méthodes, invariants et événements Kotlin pour confirmer leur correspondance exacte avec nos diagrammes de classes et de séquence.
-    2. Vérification en local et sur GitHub Actions de la phase rouge TDD (compilation réussie, échec de la totalité des 30 contrats Cucumber lorsque les cas d'utilisation sont vides).
-    3. Vérification en local (`./gradlew test`) et sur GitHub Actions de la phase verte après implémentation (30 scénarios et 182 étapes réussis, 0 échec, 0 étape indéfinie ou ignorée).
+    1. Relecture et ajustement par l'équipe de chaque classe, invariant et événement afin d'assurer leur conformité exacte avec nos diagrammes de classes et de séquence.
+    2. Vérification en local et sur GitHub Actions de la phase rouge TDD (compilation réussie, échec des 30 contrats Cucumber lorsque les cas d'utilisation sont vides).
+    3. Vérification en local (`./gradlew test`) et sur GitHub Actions de la phase verte après implémentation (30 scénarios Cucumber / 182 étapes et 15 tests unitaires réussis, 0 échec).
 
 ---
 

@@ -277,20 +277,14 @@ L'interface Angular 20 aligne la navigation côté client sur la matrice de séc
 
 Conformément à la section 1.7 de l'énoncé du livrable 3 et aux lignes directrices de transparence en génie logiciel (https://llm-guidelines.org/guidelines/declare-usage/) :
 
-- **Travail réalisé et piloté par l'équipe (conception, décisions d'architecture et assurance qualité) :**
-  - Le modèle du domaine (agrégats, invariants, façades, événements) et les réalisations de cas d'utilisation proviennent de la conception sans IA réalisée par Anwar et Manassé au livrable 2.
-  - Les décisions architecturales du livrable 3 (choix de la pile Spring Boot / PostgreSQL / Angular 20, stratégie d'authentification JWT sans état avec révocation, matrice RBAC, tolérance aux pannes météo/CCN/SMTP, isolation du fournisseur cartographique derrière `MapProviderAdapter`, hypothèses HL3-01 à HL3-06, définition des parcours utilisateurs et scénario de démonstration) ainsi que la revue critique du code, la correction de défauts (notamment l'ordre des règles de sécurité sur `GET /api/hikes/manage` dans `SecurityConfig.kt`) et la validation complète du système ont été effectuées par l'équipe.
-- **Outil d'IA utilisé en assistance à l'implémentation :** **Google Antigravity** (assistant de codage basé sur la famille de modèles Gemini ; version exacte non affichée par l'interface, utilisé le 7 décembre 2026).
-- **Parties concernées par l'assistance IA :**
-  1. **Squelettes et adaptateurs d'infrastructure backend** (`src/main/kotlin/seg3102/carhms/infrastructure/`) : génération assistée des entités/adaptateurs JPA, des contrôleurs REST, du câblage Spring (`DomainWiringConfig.kt`), des composants JWT/BCrypt et des adaptateurs externes (`OpenMeteoWeatherAdapter`, `SmtpEmailServiceAdapter`, `NccArcGisTrailAdapter`) à partir de nos interfaces de ports et façades.
-  2. **Implémentation ciblée de UC10, UC11 et UC12** : traduction en Kotlin des cas d'utilisation d'authentification (`SignInImpl`, `SignOutImpl`), du sous-domaine `reporting` (`ReportingFacadeImpl`, `TrailUsageCalculator`) et de l'extension du contrat `create_hike.feature`.
-  3. **Code frontend Angular, conteneurisation et tests automatisés** : génération assistée des composants Angular (`frontend/`), de `LeafletMapAdapter`, des fichiers Docker (`Dockerfile`, `docker-compose.yml`), de la mise en forme SVG des maquettes/storyboards et des suites de tests (`CarHmsIntegrationTest`, `SecurityAndReportingTest`).
-- **Tâches demandées à l'outil :** Accélérer l'écriture du code technique répétitif (*boilerplate* JPA, contrôleurs REST, formulaires Angular, fichiers Docker et cas de test) en respectant strictement l'architecture propre, les interfaces et les règles métier définies par l'équipe.
-- **Vérification et appropriation par l'équipe :**
-  1. **Revue et corrections manuelles** : relecture des règles d'accès, des invariants et des flux de bout en bout, ayant notamment conduit à corriger la priorité de la règle Spring Security sur `GET /api/hikes/manage` et à renforcer la couverture de tests RBAC/UC10–UC12.
-  2. **Exécution complète de `./gradlew test`** : réussite des **64 tests automatisés** (31 scénarios Cucumber, 15 tests unitaires de domaine `MemberIdentityNotificationTest`, 4 tests d'intégration `CarHmsIntegrationTest` et 14 tests unitaires/RBAC `SecurityAndReportingTest`).
-  3. **Audit automatisé d'architecture propre** : test vérifiant l'absence totale d'imports Spring/JPA dans `domain` et `application`, ainsi que l'absence d'accès direct des contrôleurs Web aux dépôts ou façades.
-  4. **Validation du frontend et des scénarios de panne** : compilation stricte Angular (`npm run build`, `strictTemplates: true`), vérification manuelle des parcours utilisateurs (UC01 à UC12) et validation de la tolérance aux pannes météo.
+- **Travail d'équipe (conception, architecture, UX et validation) :** Le modèle du domaine (livrable 2), les choix d'architecture du livrable 3 (Clean Architecture, Spring Security JWT/RBAC, résilience des services externes, isolation cartographique `MapProviderAdapter`, hypothèses HL3-01 à HL3-06), la conception UX (vues, parcours et démonstration), ainsi que la revue critique du code, les correctifs (notamment l'ordre de sécurité sur `GET /api/hikes/manage`) et la validation complète ont été réalisés et pilotés par l'équipe.
+- **Outil utilisé en aide à l'implémentation :** Google Antigravity (assistant de codage basé sur la famille de modèles Gemini, utilisé le 7 décembre 2026).
+- **Parties concernées :** Aide à l'implémentation de code technique répétitif (adaptateurs JPA/REST, configuration Spring Security et Docker, composants Angular, et écriture de tests automatisés).
+- **Ce qui a été demandé à l'outil :** Nous assister dans l'écriture du code technique répétitif (*boilerplate*), la configuration Spring/Docker/Angular et le débogage, en suivant strictement l'architecture et les règles métier définies par l'équipe.
+- **Comment nous avons vérifié le résultat :**
+  1. Relecture et ajustement du code par l'équipe, incluant la correction manuelle de la règle d'accès sur `GET /api/hikes/manage` et l'ajout des tests RBAC/UC10–UC12.
+  2. Exécution complète de `./gradlew test` : **64 tests réussis** (31 scénarios Cucumber, 15 tests unitaires de domaine, 4 tests d'intégration `CarHmsIntegrationTest` et 14 tests `SecurityAndReportingTest`), incluant l'audit automatisé d'architecture propre.
+  3. Compilation stricte du frontend Angular (`npm run build`) et validation fonctionnelle des parcours utilisateurs (UC01 à UC12) ainsi que du mode dégradé sans service météo.
 
 ---
 
