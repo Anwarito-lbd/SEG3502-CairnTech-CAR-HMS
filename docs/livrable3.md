@@ -24,8 +24,8 @@
 
 | Membre | Numéro d'étudiant | Nom d'utilisateur GitHub |
 |---|---|---|
-| Anwar | 300254189 | `Anwarito-lbd` |
-| Manassé | 300268472 | `mxnsbiaya` |
+| Anwar Issaoui | 300254189 | `Anwarito-lbd` |
+| Manassé Biaya | 300268472 | `mxnsbiaya` |
 
 ---
 
@@ -43,8 +43,8 @@
 
 | Membre | Rôle principal | Tâches effectuées pour le livrable 3 | Heures | Part |
 |---|---|---|---|---|
-| **Anwar** (`Anwarito-lbd`) | Architecte d'infrastructure, backend Spring Boot & Docker | Mise en place de la persistance JPA/PostgreSQL (`infrastructure.persistence`), du câblage d'inversion de dépendances (`DomainWiringConfig`), des adaptateurs externes (`OpenMeteoWeatherAdapter`, `SmtpEmailServiceAdapter`, `NccArcGisTrailAdapter`), du planificateur `@Scheduled` (UC02/UC09), de la conteneurisation Docker Compose et de l'extension du contrat `create_hike.feature` pour le bonus Carte. | ~25 h | 50 % |
-| **Manassé** (`mxnsbiaya`) | Architecte sécurité, sous-domaine `reporting`, frontend Angular & AQ | Mise en œuvre de `domain.reporting` (UC12) et des cas d'utilisation d'authentification (UC10/UC11), sécurité Spring Security (`JwtTokenService` avec révocation, `BCryptPasswordHasher`, contrôle d'accès par rôles), application Angular 20 + adaptateur cartographique isolé (`MapProviderAdapter` / `LeafletMapAdapter`), maquettes/storyboards UX et tests d'intégration bout en bout. | ~25 h | 50 % |
+| **Anwar Issaoui** (`Anwarito-lbd`) | Architecte d'infrastructure, backend Spring Boot & Docker | Mise en place de la persistance JPA/PostgreSQL (`infrastructure.persistence`), du câblage d'inversion de dépendances (`DomainWiringConfig`), des adaptateurs externes (`OpenMeteoWeatherAdapter`, `SmtpEmailServiceAdapter`, `NccArcGisTrailAdapter`), du planificateur `@Scheduled` (UC02/UC09), de la conteneurisation Docker Compose et de l'extension du contrat `create_hike.feature` pour le bonus Carte. | ~25 h | 50 % |
+| **Manassé Biaya** (`mxnsbiaya`) | Architecte sécurité, sous-domaine `reporting`, frontend Angular & AQ | Mise en œuvre de `domain.reporting` (UC12) et des cas d'utilisation d'authentification (UC10/UC11), sécurité Spring Security (`JwtTokenService` avec révocation, `BCryptPasswordHasher`, contrôle d'accès par rôles et correctif `SecurityConfig.kt`), application Angular 20 + adaptateur cartographique isolé (`MapProviderAdapter` / `LeafletMapAdapter`), maquettes/storyboards UX et suites de tests (`SecurityAndReportingTest.kt`, `CarHmsIntegrationTest.kt`). | ~25 h | 50 % |
 
 **Répartition du travail.** Le travail a été réparti équitablement (50 % / 50 %) entre les deux membres de l'équipe, en continuité directe avec la répartition des sous-domaines établie aux livrables 1 et 2.
 
