@@ -8,4 +8,6 @@ interface TrailFacade {
     fun getTrailByIdentifier(identifier: String): Trail
     fun findTrail(trailId: UUID): Trail
     fun findTrailIdsByName(name: String): Set<UUID>
+    fun findAllTrails(): List<Trail>
+    fun saveTrail(trail: Trail): Trail
 }

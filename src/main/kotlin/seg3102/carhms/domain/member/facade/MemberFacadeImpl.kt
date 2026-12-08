@@ -215,6 +215,12 @@ class MemberFacadeImpl(
         memberRepository.findById(memberId)
             ?: throw EntityNotFoundException("Membre introuvable : $memberId")
 
+    override fun findMemberByEmail(email: String): Member? =
+        memberRepository.findByEmail(email)
+
+    override fun findAllMembers(): List<Member> =
+        memberRepository.findAll().sortedBy { it.lastName.lowercase() }
+
     override fun getEligibility(memberId: UUID): MemberEligibility {
         val member = findMember(memberId)
         return MemberEligibility(

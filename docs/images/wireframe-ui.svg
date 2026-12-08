@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="560" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" rx="8"/>
+  <!-- Top Navbar -->
+  <rect x="0" y="0" width="960" height="54" fill="#1b4332" rx="8"/>
+  <rect x="0" y="40" width="960" height="14" fill="#1b4332"/>
+  <text x="20" y="32" fill="#ffffff" font-size="15" font-weight="bold">CAR-HMS · Club Cairn</text>
+  <rect x="210" y="14" width="115" height="26" rx="5" fill="#2d6a4f"/>
+  <text x="222" y="31" fill="#ffffff" font-size="11" font-weight="bold">Randonnées (UC05)</text>
+  <text x="342" y="31" fill="#e2e8f0" font-size="11">Sentiers CCN</text>
+  <text x="432" y="31" fill="#e2e8f0" font-size="11">Mon profil (UC07)</text>
+  <text x="548" y="31" fill="#e2e8f0" font-size="11">Organiser (UC01)</text>
+  <text x="658" y="31" fill="#e2e8f0" font-size="11">Admin (UC12)</text>
+  <rect x="760" y="12" width="184" height="30" rx="15" fill="#2d6a4f" stroke="#74c69d"/>
+  <text x="772" y="31" fill="#ffffff" font-size="10">Alice · Débutant | [Déconnexion]</text>
+
+  <!-- Header & Filter Bar -->
+  <text x="24" y="84" fill="#0f172a" font-size="16" font-weight="bold">Catalogue des randonnées ouvertes</text>
+  <rect x="806" y="64" width="130" height="28" rx="6" fill="#1b4332"/>
+  <text x="818" y="82" fill="#ffffff" font-size="11" font-weight="bold">+ Créer randonnée</text>
+
+  <rect x="24" y="98" width="912" height="54" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="38" y="114" width="185" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="46" y="130" fill="#64748b" font-size="10">[Filtre : Nom du sentier...]</text>
+  <rect x="235" y="114" width="130" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="244" y="130" fill="#64748b" font-size="10">[Date : AAAA-MM-JJ]</text>
+  <rect x="377" y="114" width="150" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="386" y="130" fill="#64748b" font-size="10">[Difficulté ▼]</text>
+  <rect x="542" y="119" width="13" height="13" fill="#1b4332" rx="2"/>
+  <text x="562" y="130" fill="#334155" font-size="10">Adaptées à mon niveau (D ≤ L+1)</text>
+  <rect x="758" y="113" width="84" height="26" rx="5" fill="#1b4332"/>
+  <text x="772" y="130" fill="#ffffff" font-size="10" font-weight="bold">Rechercher</text>
+  <rect x="850" y="113" width="74" height="26" rx="5" fill="#e2e8f0"/>
+  <text x="863" y="130" fill="#334155" font-size="10">Effacer</text>
+
+  <!-- Left Column: Hike Cards -->
+  <rect x="24" y="168" width="440" height="175" rx="8" fill="#ffffff" stroke="#1b4332" stroke-width="2"/>
+  <text x="40" y="192" fill="#0f172a" font-size="13" font-weight="bold">Sentier des Loups — Belvédère panoramique</text>
+  <rect x="382" y="177" width="66" height="20" rx="10" fill="#d8f3dc"/>
+  <text x="394" y="191" fill="#1b4332" font-size="10" font-weight="bold">OUVERTE</text>
+  <text x="40" y="212" fill="#475569" font-size="10">Boucle sportive avec vue sur la vallée de l'Outaouais...</text>
+  <text x="40" y="234" fill="#334155" font-size="10">Sentier : Sentier des Loups (#62)   |   Difficulté : Intermédiaire (2)</text>
+  <text x="40" y="252" fill="#334155" font-size="10">Départ : 2026-12-17 09:30          |   Places restantes : 1 / 2</text>
+  <text x="40" y="270" fill="#334155" font-size="10">Organisateur : Éric Tremblay        |   Limite : 2026-12-14 18:00</text>
+  <rect x="40" y="294" width="132" height="28" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="53" y="312" fill="#0f172a" font-size="10" font-weight="bold">Voir carte &amp; détails</text>
+  <rect x="184" y="294" width="110" height="28" rx="5" fill="#1b4332"/>
+  <text x="206" y="312" fill="#ffffff" font-size="10" font-weight="bold">S'inscrire (UC03)</text>
+
+  <rect x="24" y="357" width="440" height="175" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="40" y="381" fill="#0f172a" font-size="13" font-weight="bold">Matinée découverte au Lac-Pink</text>
+  <rect x="356" y="366" width="92" height="20" rx="10" fill="#fef3c7"/>
+  <text x="366" y="380" fill="#92400e" font-size="10" font-weight="bold">COMPLÈTE</text>
+  <text x="40" y="401" fill="#475569" font-size="10">Sortie conviviale autour du lac méromictique...</text>
+  <text x="40" y="423" fill="#334155" font-size="10">Sentier : Sentier du Lac-Pink       |   Difficulté : Débutant (1)</text>
+  <text x="40" y="441" fill="#334155" font-size="10">Départ : 2026-12-13 10:00          |   Places restantes : 0 / 12</text>
+  <rect x="40" y="482" width="132" height="28" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="53" y="500" fill="#0f172a" font-size="10" font-weight="bold">Voir carte &amp; détails</text>
+  <rect x="184" y="482" width="166" height="28" rx="5" fill="#d97706"/>
+  <text x="197" y="500" fill="#ffffff" font-size="10" font-weight="bold">Rejoindre liste d'attente</text>
+
+  <!-- Right Column: Sticky Map & Detail Panel -->
+  <rect x="482" y="168" width="454" height="364" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="500" y="192" fill="#0f172a" font-size="13" font-weight="bold">Carte &amp; point de rencontre (Adaptateur Leaflet / OSM)</text>
+  <text x="500" y="210" fill="#475569" font-size="10">Point de rencontre : 45.5190, -75.9508 · Stationnement P13 (Meech Lake)</text>
+
+  <!-- Wireframe Map Box -->
+  <rect x="500" y="222" width="418" height="210" rx="6" fill="#e6f2ea" stroke="#94a3b8"/>
+  <!-- Topographic grid lines -->
+  <line x1="500" y1="275" x2="918" y2="275" stroke="#cfe3d6" stroke-dasharray="4 4"/>
+  <line x1="500" y1="330" x2="918" y2="330" stroke="#cfe3d6" stroke-dasharray="4 4"/>
+  <line x1="500" y1="385" x2="918" y2="385" stroke="#cfe3d6" stroke-dasharray="4 4"/>
+  <line x1="635" y1="222" x2="635" y2="432" stroke="#cfe3d6" stroke-dasharray="4 4"/>
+  <line x1="775" y1="222" x2="775" y2="432" stroke="#cfe3d6" stroke-dasharray="4 4"/>
+  <!-- Trail Polyline -->
+  <polyline points="565,380 600,335 665,285 745,268 815,305 785,365 695,392 565,380"
+            fill="none" stroke="#1b4332" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Trailhead dot -->
+  <circle cx="565" cy="380" r="6" fill="#2d6a4f" stroke="#ffffff" stroke-width="2"/>
+  <!-- Meeting Point Pin -->
+  <circle cx="600" cy="335" r="9" fill="#d97706" stroke="#ffffff" stroke-width="2.5"/>
+  <rect x="614" y="318" width="148" height="22" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="621" y="333" fill="#0f172a" font-size="9" font-weight="bold">Point de rencontre choisi</text>
+
+  <!-- Legend & Action Footer -->
+  <text x="500" y="452" fill="#334155" font-size="10">● Tracé du sentier CCN     ● Point de rencontre     Confirmés : 1/2 · Liste d'attente : 0</text>
+  <rect x="500" y="468" width="185" height="32" rx="6" fill="#1b4332"/>
+  <text x="519" y="488" fill="#ffffff" font-size="11" font-weight="bold">Confirmer mon inscription</text>
+  <rect x="698" y="468" width="175" height="32" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="716" y="488" fill="#991b1b" font-size="11" font-weight="bold">Annuler mon inscription</text>
+</svg>

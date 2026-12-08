@@ -89,7 +89,10 @@ class StubTrailFactory : TrailFactory {
         hikingAllowed: Boolean,
         openingSeasons: List<OpeningSeason>,
         coordinates: GeoCoordinates,
-        parkingInformation: ParkingInformation?
+        parkingInformation: ParkingInformation?,
+        routePoints: List<GeoCoordinates>,
+        sector: String,
+        trailType: String
     ): Trail = Trail(
         id = UUID.randomUUID(),
         nccId = nccId,
@@ -99,7 +102,10 @@ class StubTrailFactory : TrailFactory {
         hikingAllowed = hikingAllowed,
         openingSeasons = openingSeasons,
         coordinates = coordinates,
-        parkingInformation = parkingInformation
+        parkingInformation = parkingInformation,
+        routePoints = routePoints,
+        sector = sector,
+        trailType = trailType
     )
 }
 

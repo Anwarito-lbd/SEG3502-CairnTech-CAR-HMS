@@ -11,5 +11,7 @@ data class CreateHikeDto(
     val startDateTime: LocalDateTime,
     val plannedDurationMinutes: Int,
     val registrationDeadline: LocalDateTime,
-    val capacity: Int
+    val capacity: Int,
+    val meetingPointLatitude: Double? = null,
+    val meetingPointLongitude: Double? = null
 )

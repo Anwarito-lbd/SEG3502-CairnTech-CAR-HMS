@@ -18,7 +18,10 @@ class Trail(
     val hikingAllowed: Boolean,
     val openingSeasons: List<OpeningSeason>,
     val coordinates: GeoCoordinates,
-    val parkingInformation: ParkingInformation? = null
+    val parkingInformation: ParkingInformation? = null,
+    val routePoints: List<GeoCoordinates> = emptyList(),
+    val sector: String = "Parc de la Gatineau",
+    val trailType: String = "Sentier"
 ) {
     init {
         if (nccId.isBlank()) {

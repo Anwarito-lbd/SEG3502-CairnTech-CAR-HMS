@@ -40,3 +40,8 @@ bin/
 
 ### Kotlin ###
 .kotlin/
+
+### Frontend Angular ###
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/

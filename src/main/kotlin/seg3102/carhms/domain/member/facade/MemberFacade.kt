@@ -52,6 +52,8 @@ interface MemberFacade {
     ): Boolean
 
     fun findMember(memberId: UUID): Member
+    fun findMemberByEmail(email: String): Member?
+    fun findAllMembers(): List<Member>
     fun getEligibility(memberId: UUID): MemberEligibility
     fun getLeaderCertification(leaderId: UUID): LeaderCertification?
     fun getSkillLevel(memberId: UUID): SkillLevel

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 250" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="940" height="250" fill="#ffffff" rx="8"/>
+  <!-- Frame 1 -->
+  <rect x="16" y="18" width="276" height="214" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="16" y="18" width="276" height="30" rx="8" fill="#1b4332"/>
+  <text x="28" y="38" fill="#ffffff" font-size="11" font-weight="bold">1. Vue publique (/hikes) — Visiteur</text>
+  <text x="30" y="68" fill="#334155" font-size="10">Catalogue public des randonnées CCN</text>
+  <rect x="30" y="82" width="248" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="40" y="102" fill="#0f172a" font-size="10" font-weight="bold">Sentier des Loups (OUVERTE)</text>
+  <text x="40" y="122" fill="#64748b" font-size="9">Bouton : [Se connecter pour s'inscrire]</text>
+  <rect x="148" y="168" width="130" height="30" rx="6" fill="#d97706"/>
+  <text x="164" y="187" fill="#ffffff" font-size="10" font-weight="bold">Clic : Connexion →</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="298" y1="125" x2="326" y2="125" stroke="#1b4332" stroke-width="2.5"/>
+  <polygon points="326,119 338,125 326,131" fill="#1b4332"/>
+
+  <!-- Frame 2 -->
+  <rect x="342" y="18" width="276" height="214" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="342" y="18" width="276" height="30" rx="8" fill="#1b4332"/>
+  <text x="354" y="38" fill="#ffffff" font-size="11" font-weight="bold">2. Formulaire Connexion (/login)</text>
+  <text x="356" y="68" fill="#334155" font-size="10">Courriel :</text>
+  <rect x="356" y="74" width="246" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="364" y="90" fill="#0f172a" font-size="10">organisateur@cairn.ca</text>
+  <text x="356" y="116" fill="#334155" font-size="10">Mot de passe :</text>
+  <rect x="356" y="122" width="246" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="364" y="138" fill="#0f172a" font-size="10">•••••••••</text>
+  <rect x="356" y="162" width="246" height="30" rx="6" fill="#1b4332"/>
+  <text x="415" y="181" fill="#ffffff" font-size="10" font-weight="bold">POST /api/auth/signin</text>
+  <text x="356" y="212" fill="#64748b" font-size="9">Vérification BCrypt + émission JWT</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="624" y1="125" x2="652" y2="125" stroke="#1b4332" stroke-width="2.5"/>
+  <polygon points="652,119 664,125 652,131" fill="#1b4332"/>
+
+  <!-- Frame 3 -->
+  <rect x="668" y="18" width="256" height="214" rx="8" fill="#f8fafc" stroke="#1b4332" stroke-width="2"/>
+  <rect x="668" y="18" width="256" height="30" rx="8" fill="#1b4332"/>
+  <text x="680" y="38" fill="#ffffff" font-size="11" font-weight="bold">3. Session active (/hikes)</text>
+  <rect x="682" y="60" width="228" height="26" rx="13" fill="#d8f3dc"/>
+  <text x="694" y="77" fill="#1b4332" font-size="10" font-weight="bold">Éric Tremblay · HIKE_LEADER</text>
+  <text x="682" y="108" fill="#334155" font-size="10">Menus déverrouillés selon rôle :</text>
+  <text x="690" y="126" fill="#0f172a" font-size="10">• Mon profil &amp; inscriptions</text>
+  <text x="690" y="144" fill="#0f172a" font-size="10">• Organiser une randonnée (UC01)</text>
+  <text x="690" y="162" fill="#0f172a" font-size="10">• Filtrage D ≤ L + 1 activé</text>
+  <rect x="682" y="182" width="140" height="26" rx="5" fill="#1b4332"/>
+  <text x="696" y="199" fill="#ffffff" font-size="10" font-weight="bold">S'inscrire en 1 clic</text>
+</svg>

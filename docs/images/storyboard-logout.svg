@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 240" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="940" height="240" fill="#ffffff" rx="8"/>
+  <!-- Frame 1 -->
+  <rect x="16" y="18" width="276" height="204" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="16" y="18" width="276" height="30" rx="8" fill="#1b4332"/>
+  <text x="28" y="38" fill="#ffffff" font-size="11" font-weight="bold">1. Utilisateur connecté</text>
+  <text x="30" y="72" fill="#334155" font-size="10">Barre supérieure présente sur toute vue :</text>
+  <rect x="30" y="88" width="246" height="36" rx="18" fill="#2d6a4f"/>
+  <text x="44" y="110" fill="#ffffff" font-size="10" font-weight="bold">Alice Dupont | [Déconnexion]</text>
+  <text x="30" y="152" fill="#475569" font-size="10">L'utilisatrice clique sur « Déconnexion »</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="298" y1="120" x2="326" y2="120" stroke="#1b4332" stroke-width="2.5"/>
+  <polygon points="326,114 338,120 326,126" fill="#1b4332"/>
+
+  <!-- Frame 2 -->
+  <rect x="342" y="18" width="276" height="204" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="342" y="18" width="276" height="30" rx="8" fill="#1b4332"/>
+  <text x="354" y="38" fill="#ffffff" font-size="11" font-weight="bold">2. Révocation serveur &amp; purge</text>
+  <rect x="358" y="66" width="244" height="44" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="370" y="85" fill="#92400e" font-size="10" font-weight="bold">POST /api/auth/signout</text>
+  <text x="370" y="101" fill="#92400e" font-size="9">TokenService.revokeToken(jwt)</text>
+  <rect x="358" y="124" width="244" height="44" rx="6" fill="#e2e8f0"/>
+  <text x="370" y="143" fill="#0f172a" font-size="10" font-weight="bold">Nettoyage client Angular</text>
+  <text x="370" y="159" fill="#334155" font-size="9">localStorage.removeItem(session)</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="624" y1="120" x2="652" y2="120" stroke="#1b4332" stroke-width="2.5"/>
+  <polygon points="652,114 664,120 652,126" fill="#1b4332"/>
+
+  <!-- Frame 3 -->
+  <rect x="668" y="18" width="256" height="204" rx="8" fill="#f8fafc" stroke="#1b4332" stroke-width="2"/>
+  <rect x="668" y="18" width="256" height="30" rx="8" fill="#1b4332"/>
+  <text x="680" y="38" fill="#ffffff" font-size="11" font-weight="bold">3. Retour mode Visiteur (/login)</text>
+  <text x="682" y="72" fill="#334155" font-size="10">• Menus protégés masqués</text>
+  <text x="682" y="92" fill="#334155" font-size="10">• Gardes Angular bloquent /profile,</text>
+  <text x="690" y="108" fill="#334155" font-size="10">/organizer et /admin</text>
+  <text x="682" y="130" fill="#334155" font-size="10">• Seul le catalogue public (/hikes,</text>
+  <text x="690" y="146" fill="#334155" font-size="10">/trails) demeure consultable</text>
+  <rect x="682" y="168" width="228" height="28" rx="5" fill="#d8f3dc"/>
+  <text x="702" y="186" fill="#1b4332" font-size="10" font-weight="bold">Session fermée en sécurité</text>
+</svg>

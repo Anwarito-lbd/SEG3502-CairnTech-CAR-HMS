@@ -33,5 +33,19 @@ data class HikeCatalogItem(
     val startDateTime: java.time.LocalDateTime,
     val difficulty: DifficultyLevel,
     val remainingSeats: Int,
-    val status: HikeStatus
+    val status: HikeStatus,
+    val trailId: UUID = UUID(0L, 0L),
+    val organizerId: UUID = UUID(0L, 0L),
+    val registrationDeadline: java.time.LocalDateTime = startDateTime.minusDays(1),
+    val plannedDurationMinutes: Int = 120,
+    val capacity: Int = remainingSeats,
+    val meetingPointLatitude: Double = 0.0,
+    val meetingPointLongitude: Double = 0.0,
+    val trailRoute: List<seg3102.carhms.domain.trail.valueobjects.GeoCoordinates> = emptyList(),
+    val trailSector: String = "Parc de la Gatineau",
+    val trailSurface: seg3102.carhms.domain.trail.valueobjects.SurfaceType = seg3102.carhms.domain.trail.valueobjects.SurfaceType.NATURAL,
+    val parkingInfo: String? = null,
+    val closedBy: String? = null,
+    val cancellationReason: String? = null,
+    val reminderSentAt: java.time.LocalDateTime? = null
 )

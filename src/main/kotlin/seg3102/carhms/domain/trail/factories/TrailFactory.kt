@@ -16,6 +16,9 @@ interface TrailFactory {
         hikingAllowed: Boolean,
         openingSeasons: List<OpeningSeason>,
         coordinates: GeoCoordinates,
-        parkingInformation: ParkingInformation? = null
+        parkingInformation: ParkingInformation? = null,
+        routePoints: List<GeoCoordinates> = emptyList(),
+        sector: String = "Parc de la Gatineau",
+        trailType: String = "Sentier"
     ): Trail
 }

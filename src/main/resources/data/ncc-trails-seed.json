@@ -1,0 +1,168 @@
+[
+  {
+    "nccId": "NCC-GP-62",
+    "name": "Sentier des Loups (Wolf Trail #62)",
+    "difficulty": "INTERMEDIATE",
+    "surface": "NATURAL",
+    "hikingAllowed": true,
+    "season": "ALL_YEAR",
+    "sector": "Parc de la Gatineau",
+    "trailType": "Sentier pédestre",
+    "parkingDescription": "Stationnement P13 (Plage Blanchet, chemin Meech Lake)",
+    "coordinates": [45.5186, -75.9502],
+    "routePoints": [
+      [45.5186, -75.9502],
+      [45.5212, -75.9480],
+      [45.5245, -75.9435],
+      [45.5271, -75.9392],
+      [45.5290, -75.9441],
+      [45.5262, -75.9505],
+      [45.5224, -75.9530],
+      [45.5186, -75.9502]
+    ]
+  },
+  {
+    "nccId": "NCC-GP-KM",
+    "name": "Sentier du Mont-King (King Mountain)",
+    "difficulty": "INTERMEDIATE",
+    "surface": "NATURAL",
+    "hikingAllowed": true,
+    "season": "SUMMER",
+    "sector": "Parc de la Gatineau",
+    "trailType": "Sentier d'interprétation",
+    "parkingDescription": "Stationnement P7 (Promenade Champlain)",
+    "coordinates": [45.4892, -75.8621],
+    "routePoints": [
+      [45.4892, -75.8621],
+      [45.4904, -75.8648],
+      [45.4922, -75.8675],
+      [45.4915, -75.8703],
+      [45.4888, -75.8691],
+      [45.4879, -75.8654],
+      [45.4892, -75.8621]
+    ]
+  },
+  {
+    "nccId": "NCC-GP-PL",
+    "name": "Sentier du Lac-Pink (Pink Lake)",
+    "difficulty": "BEGINNER",
+    "surface": "GRAVEL",
+    "hikingAllowed": true,
+    "season": "ALL_YEAR",
+    "sector": "Parc de la Gatineau",
+    "trailType": "Sentier de boucle",
+    "parkingDescription": "Stationnement Lac-Pink (Promenade de la Gatineau)",
+    "coordinates": [45.4685, -75.8108],
+    "routePoints": [
+      [45.4685, -75.8108],
+      [45.4702, -75.8132],
+      [45.4714, -75.8168],
+      [45.4697, -75.8205],
+      [45.4673, -75.8192],
+      [45.4664, -75.8148],
+      [45.4685, -75.8108]
+    ]
+  },
+  {
+    "nccId": "NCC-GP-LF",
+    "name": "Chutes de Luskville (Luskville Falls)",
+    "difficulty": "EXPERT",
+    "surface": "NATURAL",
+    "hikingAllowed": true,
+    "season": "ALL_YEAR",
+    "sector": "Parc de la Gatineau",
+    "trailType": "Sentier escarpé",
+    "parkingDescription": "Stationnement des Chutes de Luskville (Chemin de l'Hôtel-de-Ville)",
+    "coordinates": [45.5342, -75.9918],
+    "routePoints": [
+      [45.5342, -75.9918],
+      [45.5368, -75.9901],
+      [45.5396, -75.9879],
+      [45.5425, -75.9854],
+      [45.5450, -75.9835],
+      [45.5422, -75.9888],
+      [45.5380, -75.9922],
+      [45.5342, -75.9918]
+    ]
+  },
+  {
+    "nccId": "NCC-GP-SK",
+    "name": "Sentier Skyline (#7)",
+    "difficulty": "ADVANCED",
+    "surface": "NATURAL",
+    "hikingAllowed": true,
+    "season": "ALL_YEAR",
+    "sector": "Parc de la Gatineau",
+    "trailType": "Sentier de crête",
+    "parkingDescription": "Stationnement P7 (Chemin Kingsmere)",
+    "coordinates": [45.4864, -75.8452],
+    "routePoints": [
+      [45.4864, -75.8452],
+      [45.4889, -75.8490],
+      [45.4926, -75.8528],
+      [45.4955, -75.8569],
+      [45.4932, -75.8602],
+      [45.4895, -75.8554],
+      [45.4864, -75.8452]
+    ]
+  },
+  {
+    "nccId": "NCC-GB-MB",
+    "name": "Tourbière de la Mer Bleue (Sentier #50)",
+    "difficulty": "BEGINNER",
+    "surface": "MIXED",
+    "hikingAllowed": true,
+    "season": "ALL_YEAR",
+    "sector": "Ceinture de verdure",
+    "trailType": "Promenade sur trottoir de bois",
+    "parkingDescription": "Stationnement P22 (Chemin Ridge, Ottawa)",
+    "coordinates": [45.3948, -75.5122],
+    "routePoints": [
+      [45.3948, -75.5122],
+      [45.3961, -75.5094],
+      [45.3975, -75.5065],
+      [45.3960, -75.5038],
+      [45.3939, -75.5060],
+      [45.3936, -75.5098],
+      [45.3948, -75.5122]
+    ]
+  },
+  {
+    "nccId": "NCC-GP-CW",
+    "name": "Ruines Carbide-Willson (#36)",
+    "difficulty": "BEGINNER",
+    "surface": "GRAVEL",
+    "hikingAllowed": true,
+    "season": "ALL_YEAR",
+    "sector": "Parc de la Gatineau",
+    "trailType": "Sentier patrimonial",
+    "parkingDescription": "Stationnement P11 (Plage O'Brien, Lac Meech)",
+    "coordinates": [45.5240, -75.9012],
+    "routePoints": [
+      [45.5240, -75.9012],
+      [45.5218, -75.9035],
+      [45.5194, -75.9061],
+      [45.5172, -75.9089],
+      [45.5158, -75.9108]
+    ]
+  },
+  {
+    "nccId": "NCC-CP-OT",
+    "name": "Sentier de la rivière des Outaouais (Capital Pathway)",
+    "difficulty": "BEGINNER",
+    "surface": "PAVED",
+    "hikingAllowed": true,
+    "season": "ALL_YEAR",
+    "sector": "Terres urbaines",
+    "trailType": "Sentier polyvalent",
+    "parkingDescription": "Stationnement Baie Britannia (Ottawa)",
+    "coordinates": [45.4198, -75.7246],
+    "routePoints": [
+      [45.4198, -75.7246],
+      [45.4165, -75.7360],
+      [45.4122, -75.7495],
+      [45.4071, -75.7640],
+      [45.4005, -75.7782]
+    ]
+  }
+]

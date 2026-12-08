@@ -15,5 +15,6 @@ data class RegisterHikerDto(
     val emergencyContactPhone: String,
     val skillLevel: SkillLevel = SkillLevel.BEGINNER,
     val liabilityWaiverAccepted: Boolean,
-    val legalGuardianName: String? = null
+    val legalGuardianName: String? = null,
+    val password: String = "Cairn2026!"
 )

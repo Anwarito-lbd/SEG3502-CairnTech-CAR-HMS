@@ -114,6 +114,8 @@ class InMemoryInvitationRepository : InvitationRepository {
 
     override fun findByCode(code: String): InvitationCode? = store[code]
 
+    override fun findAll(): List<InvitationCode> = store.values.toList()
+
     override fun save(invitation: InvitationCode): InvitationCode {
         store[invitation.code] = invitation
         return invitation

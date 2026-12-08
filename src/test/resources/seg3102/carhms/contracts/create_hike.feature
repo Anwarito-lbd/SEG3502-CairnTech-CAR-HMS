@@ -21,6 +21,20 @@ Fonctionnalité: Créer une randonnée (Create Hike)
     Et les membres peuvent désormais s'y inscrire
     Et un événement de domaine "HikeCreated" est émis
 
+  Scénario: Création d'une randonnée avec point de rencontre choisi sur la carte (Bonus)
+    Quand Éric soumet la création de randonnée avec :
+      | titre                   | Randonnée Belvédère Loups |
+      | sentier                 | Sentier des Loups         |
+      | dateHeureDebut          | 2026-10-30T09:30:00       |
+      | dureePrevueMinutes      | 180                       |
+      | dateLimiteInscription   | 2026-10-25T18:00:00       |
+      | capacite                | 12                        |
+      | pointRencontreLatitude  | 45.5192                   |
+      | pointRencontreLongitude | -75.9514                  |
+    Alors la randonnée est enregistrée avec succès avec le statut "OPEN"
+    Et le point de rencontre enregistré correspond aux coordonnées "45.5192" et "-75.9514"
+    Et un événement de domaine "HikeCreated" est émis
+
   Scénario: Échec si la date limite précède de plus de 2 semaines la randonnée
     Quand Éric tente de fixer la date limite à "2026-10-10" pour une randonnée le "2026-10-30" (20 jours d'écart)
     Alors le système refuse la création car la date limite précède la randonnée de plus de 2 semaines

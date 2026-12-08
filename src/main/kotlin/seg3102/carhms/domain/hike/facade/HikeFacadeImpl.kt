@@ -59,7 +59,8 @@ class HikeFacadeImpl(
         title: String,
         description: String,
         schedule: HikeSchedule,
-        capacity: Capacity
+        capacity: Capacity,
+        meetingPoint: MeetingPoint?
     ): UUID {
         val now = LocalDateTime.now(clock)
         val leader = memberFacade.findMember(hikeLeaderId)
@@ -73,7 +74,8 @@ class HikeFacadeImpl(
             hikeDate = schedule.startDateTime.toLocalDate()
         )
 
-        val meetingPoint = MeetingPoint(trail.coordinates.latitude, trail.coordinates.longitude)
+        val effectiveMeetingPoint = meetingPoint
+            ?: MeetingPoint(trail.coordinates.latitude, trail.coordinates.longitude)
         val hike = hikeFactory.create(
             hikeLeaderId = hikeLeaderId,
             trail = trail,
@@ -81,7 +83,7 @@ class HikeFacadeImpl(
             description = description,
             schedule = schedule,
             capacity = capacity,
-            meetingPoint = meetingPoint
+            meetingPoint = effectiveMeetingPoint
         )
         hike.initializeAndValidate(now)
         hikeRepository.save(hike)
@@ -129,6 +131,18 @@ class HikeFacadeImpl(
             )
         }
         return true
+    }
+
+    override fun closeDueHikes(actor: String): List<UUID> {
+        val now = LocalDateTime.now(clock)
+        val dueHikes = hikeRepository.findOpenHikes()
+            .filter { it.schedule.isDeadlinePassed(now) }
+        val closedIds = mutableListOf<UUID>()
+        for (hike in dueHikes) {
+            closeHike(hike.id, actor)
+            closedIds.add(hike.id)
+        }
+        return closedIds
     }
 
     override fun signUpForHike(hikeId: UUID, memberId: UUID): SignUpOutcome {
@@ -378,10 +392,35 @@ class HikeFacadeImpl(
                 startDateTime = hike.schedule.startDateTime,
                 difficulty = hike.difficulty,
                 remainingSeats = hike.getAvailablePlaces(),
-                status = hike.status
+                status = hike.status,
+                trailId = hike.trailId,
+                organizerId = hike.hikeLeaderId,
+                registrationDeadline = hike.schedule.registrationDeadline,
+                plannedDurationMinutes = hike.schedule.duration.toMinutes().toInt(),
+                capacity = hike.capacity.maximumParticipants,
+                meetingPointLatitude = hike.meetingPoint.latitude,
+                meetingPointLongitude = hike.meetingPoint.longitude,
+                trailRoute = trail.routePoints.ifEmpty { listOf(trail.coordinates) },
+                trailSector = trail.sector,
+                trailSurface = trail.surface,
+                parkingInfo = trail.parkingInformation?.description,
+                closedBy = hike.closedBy,
+                cancellationReason = hike.cancellationReason?.description,
+                reminderSentAt = hike.reminderSentAt
             )
         }
     }
+
+    override fun findAllHikes(): List<Hike> =
+        hikeRepository.findAll().sortedBy { it.schedule.startDateTime }
+
+    override fun findHikesByTrailInPeriod(trailId: UUID, startDate: LocalDate, endDate: LocalDate): List<Hike> =
+        hikeRepository.findAll()
+            .filter { hike ->
+                val d = hike.schedule.startDateTime.toLocalDate()
+                hike.trailId == trailId && !d.isBefore(startDate) && !d.isAfter(endDate)
+            }
+            .sortedBy { it.schedule.startDateTime }
 
     override fun warnMemberIfRegisteredAboveLevel(memberId: UUID, newLevel: SkillLevel) {
         val member = memberFacade.findMember(memberId)

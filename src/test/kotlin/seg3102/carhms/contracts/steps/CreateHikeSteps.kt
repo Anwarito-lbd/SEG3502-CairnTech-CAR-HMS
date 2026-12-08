@@ -88,7 +88,9 @@ class CreateHikeSteps(private val world: ContractWorld) {
             startDateTime = LocalDateTime.parse(data["dateHeureDebut"]!!),
             plannedDurationMinutes = data["dureePrevueMinutes"]!!.toInt(),
             registrationDeadline = LocalDateTime.parse(data["dateLimiteInscription"]!!),
-            capacity = data["capacite"]!!.toInt()
+            capacity = data["capacite"]!!.toInt(),
+            meetingPointLatitude = data["pointRencontreLatitude"]?.toDoubleOrNull(),
+            meetingPointLongitude = data["pointRencontreLongitude"]?.toDoubleOrNull()
         )
         val id = world.createHikeUseCase.createHike(command)
         world.lastCreatedHikeId = id
@@ -172,6 +174,13 @@ class CreateHikeSteps(private val world: ContractWorld) {
         val hike = world.hikeRepository.findById(world.lastCreatedHikeId!!)!!
         assertEquals(HikeStatus.OPEN, hike.status)
         assertTrue(hike.getAvailablePlaces() > 0)
+    }
+
+    @Et("le point de rencontre enregistré correspond aux coordonnées {string} et {string}")
+    fun meetingPointRecorded(expectedLat: String, expectedLon: String) {
+        val hike = world.hikeRepository.findById(world.lastCreatedHikeId!!)!!
+        assertEquals(expectedLat.toDouble(), hike.meetingPoint.latitude, 0.0001)
+        assertEquals(expectedLon.toDouble(), hike.meetingPoint.longitude, 0.0001)
     }
 
     @Alors("le système refuse la création car la date limite précède la randonnée de plus de 2 semaines")
