@@ -24,8 +24,8 @@
 
 | Membre | Numéro d'étudiant | Nom d'utilisateur GitHub |
 |---|---|---|
-| Anwar | 300254189 | `Anwarito-lbd` |
-| Manassé | 300268472 | `mxnsbiaya` |
+| Anwar Issaoui | 300463845 | `Anwarito-lbd` |
+| Manassé Biaya | 300421324 | `mxnsbiaya` |
 
 ---
 
@@ -43,8 +43,8 @@
 
 | Membre | Rôles principaux | Tâches effectuées pour le livrable 2 | Heures | Part |
 |---|---|---|---|---|
-| **Anwar** (`Anwarito-lbd`) | Architecte du domaine (Cœur & Sentiers) et intégration | Conception complète des sous-domaines `hike` et `trail` (diagrammes de classes, agrégats, invariants) ; formulation des hypothèses H01–H09 ; diagrammes de séquence niveaux 1 et 2 pour UC01, UC02, UC03, UC04, UC08 et UC09 ; harmonisation des frontières, pilotage de l'implémentation Kotlin, des contrats Cucumber et du workflow CI/TDD GitHub Actions. | ~25 h | 50 % |
-| **Manassé** (`mxnsbiaya`) | Architecte du domaine (Membres, Identité & Notifications) et AQ | Conception complète des sous-domaines `member`, `identity` et `notification` (diagrammes de classes, agrégats, événements) ; formulation des hypothèses HM01–HM10 ; diagrammes de séquence niveaux 1 et 2 pour UC05, UC06 (incluant l'ouverture de compte) et UC07 ; diagramme d'intégration inter-agrégats ; documentation des invariants (`README.md`), tests unitaires AQ (`MemberIdentityNotificationTest.kt`), validation des contrats `.feature` et relecture du rapport. | ~25 h | 50 % |
+| **Anwar Issaoui** (`Anwarito-lbd`) | Architecte du domaine (Cœur & Sentiers) et intégration | Conception complète des sous-domaines `hike` et `trail` (diagrammes de classes, agrégats, invariants) ; formulation des hypothèses H01–H09 ; diagrammes de séquence niveaux 1 et 2 pour UC01, UC02, UC03, UC04, UC08 et UC09 ; harmonisation des frontières, pilotage de l'implémentation Kotlin, des contrats Cucumber et du workflow CI/TDD GitHub Actions. | ~25 h | 50 % |
+| **Manassé Biaya** (`mxnsbiaya`) | Architecte du domaine (Membres, Identité & Notifications) et AQ | Conception complète des sous-domaines `member`, `identity` et `notification` (diagrammes de classes, agrégats, événements) ; formulation des hypothèses HM01–HM10 ; diagrammes de séquence niveaux 1 et 2 pour UC05, UC06 (incluant l'ouverture de compte) et UC07 ; diagramme d'intégration inter-agrégats ; documentation des invariants (`README.md`), tests unitaires AQ (`MemberIdentityNotificationTest.kt`), validation des contrats `.feature` et relecture du rapport. | ~25 h | 50 % |
 
 **Répartition du travail.** La conception a été réalisée sans IA par les deux membres de manière équilibrée (50 % / 50 %), chacun prenant la responsabilité complète de ses sous-domaines, hypothèses et réalisations de cas d'utilisation, suivie d'une harmonisation conjointe des interfaces (`MemberFacade`, `TrailFacade`, `NotificationFacade`, `IdentityFacade`, `HikeFacade`) et des événements de domaine.
 
@@ -689,7 +689,7 @@ sequenceDiagram
     R-->>F: hike
     F->>H: close(actor, now)
     Note over H: vérifie OPEN/FULL et échéance atteinte
-    loop Chaque inscription WAITLISTED
+    loop Inscriptions en attente
         H->>H: expire() vers WAITLIST_EXPIRED
     end
     H-->>F: inscriptions expirées
@@ -805,7 +805,7 @@ sequenceDiagram
     F->>H: cancelSignUp(memberId, now)
     H->>H: annuler inscription active (CANCELLED)
     alt Place confirmée libérée et liste d'attente non vide
-        H->>H: promote premier WAITLISTED vers CONFIRMED
+        H->>H: promouvoir premier WAITLISTED vers CONFIRMED
     else Place confirmée libérée et liste d'attente vide
         H->>H: basculer FULL vers OPEN
     else Inscription en attente annulée
@@ -1094,8 +1094,8 @@ sequenceDiagram
     F->>H: cancel(actorId, isAdmin, reason, now)
     Note over H: vérifie autorisation, motif non vide, avant départ
     H->>H: status = CANCELLED, consigner auteur et motif
-    loop Chaque inscription CONFIRMED ou WAITLISTED
-        H->>H: cancel()
+    loop Inscriptions actives
+        H->>H: cancel() (CONFIRMED / WAITLISTED)
     end
     H-->>F: inscriptions annulées
     F->>R: save(hike)
@@ -1220,6 +1220,7 @@ Le workflow `.github/workflows/contrats.yml` compile le projet Kotlin et exécut
 | Exécution GitHub Actions | Commit testé | Résultat | Lien |
 |---|---|---|---|
 | Première exécution (TDD — implémentations vides) | `145098a8f4ba93ef293a2fbbc129e99861d8efd3` | Échec de tous les contrats (30/30 échecs) | https://github.com/Anwarito-lbd/SEG3502-CairnTech-CAR-HMS/actions/runs/47928281352 |
-| Exécution après implémentation des cas d'utilisation | `3522fa0b6a064a669ee3be3eb27e8ce98f9c1203` | Réussite de tous les tests (30/30 scénarios, 182 étapes) | https://github.com/Anwarito-lbd/SEG3502-CairnTech-CAR-HMS/actions/runs/47928673966 |
+| Exécution après implémentation des cas d'utilisation | `3522fa0b6a064a669ee3be3eb27e8ce98f9c1203` | Réussite de tous les contrats (30/30 scénarios, 182 étapes) | https://github.com/Anwarito-lbd/SEG3502-CairnTech-CAR-HMS/actions/runs/47928673966 |
+| Exécution avec tests unitaires complémentaires du domaine | `a4d4b4ad7b6f10371f645d5f0aff5779aa151324` | Réussite complète (30/30 scénarios Cucumber + 15/15 tests unitaires) | https://github.com/Anwarito-lbd/SEG3502-CairnTech-CAR-HMS/actions/runs/47930979970 |
 
 L'exécution la plus récente (incluant les tests unitaires complémentaires `MemberIdentityNotificationTest` et les mises à jour documentaires) est consultable directement dans l'onglet [Actions](https://github.com/Anwarito-lbd/SEG3502-CairnTech-CAR-HMS/actions) du dépôt.

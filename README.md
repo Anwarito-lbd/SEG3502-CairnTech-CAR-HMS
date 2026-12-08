@@ -1,7 +1,7 @@
 # CAR-HMS — Système de gestion des événements de randonnée du Cairn
 
 **Équipe CairnTech (Équipe 12)** — SEG 3502, Automne 2026, Université d'Ottawa  
-Membres : **Anwar Issaoui** (`Anwarito-lbd`, `300254189`) et **Manassé Biaya** (`mxnsbiaya`, `300268472`)
+Membres : **Anwar Issaoui** (`Anwarito-lbd`, `300463845`) et **Manassé Biaya** (`mxnsbiaya`, `300421324`)
 
 ---
 
