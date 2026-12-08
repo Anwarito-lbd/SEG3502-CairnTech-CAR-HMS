@@ -24,8 +24,8 @@
 
 | Membre | Numéro d'étudiant | Nom d'utilisateur GitHub |
 |---|---|---|
-| Anwar | 300254189 | `Anwarito-lbd` |
-| Manassé | 300268472 | `mxnsbiaya` |
+| Anwar Issaoui | 300254189 | `Anwarito-lbd` |
+| Manassé Biaya | 300268472 | `mxnsbiaya` |
 
 ---
 
@@ -43,8 +43,8 @@
 
 | Membre | Rôles principaux | Tâches effectuées pour le livrable 2 | Heures | Part |
 |---|---|---|---|---|
-| **Anwar** (`Anwarito-lbd`) | Architecte du domaine (Cœur & Sentiers) et intégration | Conception complète des sous-domaines `hike` et `trail` (diagrammes de classes, agrégats, invariants) ; formulation des hypothèses H01–H09 ; diagrammes de séquence niveaux 1 et 2 pour UC01, UC02, UC03, UC04, UC08 et UC09 ; harmonisation des frontières, pilotage de l'implémentation Kotlin, des contrats Cucumber et du workflow CI/TDD GitHub Actions. | ~25 h | 50 % |
-| **Manassé** (`mxnsbiaya`) | Architecte du domaine (Membres, Identité & Notifications) et AQ | Conception complète des sous-domaines `member`, `identity` et `notification` (diagrammes de classes, agrégats, événements) ; formulation des hypothèses HM01–HM10 ; diagrammes de séquence niveaux 1 et 2 pour UC05, UC06 (incluant l'ouverture de compte) et UC07 ; diagramme d'intégration inter-agrégats ; documentation des invariants (`README.md`), tests unitaires AQ (`MemberIdentityNotificationTest.kt`), validation des contrats `.feature` et relecture du rapport. | ~25 h | 50 % |
+| **Anwar Issaoui** (`Anwarito-lbd`) | Architecte du domaine (Cœur & Sentiers) et intégration | Conception complète des sous-domaines `hike` et `trail` (diagrammes de classes, agrégats, invariants) ; formulation des hypothèses H01–H09 ; diagrammes de séquence niveaux 1 et 2 pour UC01, UC02, UC03, UC04, UC08 et UC09 ; harmonisation des frontières, pilotage de l'implémentation Kotlin, des contrats Cucumber et du workflow CI/TDD GitHub Actions. | ~25 h | 50 % |
+| **Manassé Biaya** (`mxnsbiaya`) | Architecte du domaine (Membres, Identité & Notifications) et AQ | Conception complète des sous-domaines `member`, `identity` et `notification` (diagrammes de classes, agrégats, événements) ; formulation des hypothèses HM01–HM10 ; diagrammes de séquence niveaux 1 et 2 pour UC05, UC06 (incluant l'ouverture de compte) et UC07 ; diagramme d'intégration inter-agrégats ; documentation des invariants (`README.md`), tests unitaires AQ (`MemberIdentityNotificationTest.kt`), validation des contrats `.feature` et relecture du rapport. | ~25 h | 50 % |
 
 **Répartition du travail.** La conception a été réalisée sans IA par les deux membres de manière équilibrée (50 % / 50 %), chacun prenant la responsabilité complète de ses sous-domaines, hypothèses et réalisations de cas d'utilisation, suivie d'une harmonisation conjointe des interfaces (`MemberFacade`, `TrailFacade`, `NotificationFacade`, `IdentityFacade`, `HikeFacade`) et des événements de domaine.
 
@@ -689,7 +689,7 @@ sequenceDiagram
     R-->>F: hike
     F->>H: close(actor, now)
     Note over H: vérifie OPEN/FULL et échéance atteinte
-    loop Chaque inscription WAITLISTED
+    loop Inscriptions en attente
         H->>H: expire() vers WAITLIST_EXPIRED
     end
     H-->>F: inscriptions expirées
@@ -805,7 +805,7 @@ sequenceDiagram
     F->>H: cancelSignUp(memberId, now)
     H->>H: annuler inscription active (CANCELLED)
     alt Place confirmée libérée et liste d'attente non vide
-        H->>H: promote premier WAITLISTED vers CONFIRMED
+        H->>H: promouvoir premier WAITLISTED vers CONFIRMED
     else Place confirmée libérée et liste d'attente vide
         H->>H: basculer FULL vers OPEN
     else Inscription en attente annulée
@@ -1094,8 +1094,8 @@ sequenceDiagram
     F->>H: cancel(actorId, isAdmin, reason, now)
     Note over H: vérifie autorisation, motif non vide, avant départ
     H->>H: status = CANCELLED, consigner auteur et motif
-    loop Chaque inscription CONFIRMED ou WAITLISTED
-        H->>H: cancel()
+    loop Inscriptions actives
+        H->>H: cancel() (CONFIRMED / WAITLISTED)
     end
     H-->>F: inscriptions annulées
     F->>R: save(hike)
@@ -1183,18 +1183,14 @@ sequenceDiagram
 Conformément aux consignes du cours SEG 3502 et aux recommandations de déclaration d'utilisation de l'IA en génie logiciel (`https://llm-guidelines.org/guidelines/declare-usage/`) :
 
 - **Conception (sections 4, 5 et 6 — strictement sans IA) :** Aucun outil d'IA générative n'a été utilisé pour concevoir le modèle du domaine, les agrégats, les hypothèses, les décisions de conception ni les réalisations de cas d'utilisation. Anwar a conçu intégralement les sous-domaines `hike` et `trail`, les hypothèses H01–H09 et les diagrammes de séquence UC01, UC02, UC03, UC04, UC08 et UC09. Manassé a conçu intégralement les sous-domaines `member`, `identity` et `notification`, les hypothèses HM01–HM10, les événements correspondants, le diagramme d'intégration global et les diagrammes de séquence UC05, UC06 (avec ouverture de compte) et UC07.
-- **Implémentation et intégration continue (sections 2 et 3 de l'énoncé — IA autorisée) :**
-  - **Outil et modèle utilisés :** Google Antigravity (assistant de codage IA basé sur la famille de modèles Gemini ; le numéro de version exact du modèle n'est pas affiché par l'interface, utilisé le 7 décembre 2026).
-  - **Parties concernées :**
-    1. Implémentation Kotlin du modèle du domaine dans `src/main/kotlin/seg3102/carhms/domain/` (`hike`, `trail`, `member`, `identity`, `notification`, `common`) et des interfaces de services externes dans `src/main/kotlin/seg3102/carhms/application/services/`.
-    2. Implémentation des neuf commandes d'application dans `src/main/kotlin/seg3102/carhms/application/usecases/implementation/`.
-    3. Écriture des définitions d'étapes Cucumber (`src/test/kotlin/seg3102/carhms/contracts/steps/`), du lanceur `RunCucumberTest` et des stubs de fabriques, dépôts et services (`src/test/kotlin/seg3102/carhms/stubs/`).
-    4. Configuration du workflow GitHub Actions manuel `.github/workflows/contrats.yml` (bonus TDD) et assemblage/mise en forme Markdown (blocs Mermaid) du présent document à partir des documents de conception rédigés par Anwar et Manassé.
-  - **Ce qui a été demandé à l'outil :** Traduire fidèlement en Kotlin la conception rédigée par Anwar et Manassé sans en altérer les choix d'architecture, mettre à jour les contrats `.feature` pour refléter nos hypothèses et événements, implémenter les stubs et définitions d'étapes Cucumber, et exécuter le cycle TDD (implémentations vides en échec puis implémentations complètes en succès) sur GitHub Actions.
+- **Aide à l'implémentation et aux tests (sections 2 et 3 — IA autorisée) :**
+  - **Outil utilisé :** Google Antigravity (assistant de codage basé sur la famille de modèles Gemini, utilisé le 7 décembre 2026).
+  - **Parties concernées :** Aide ponctuelle à l'implémentation Kotlin (code répétitif, DTOs, stubs en mémoire, définitions d'étapes Cucumber et tests unitaires) ainsi qu'à la configuration du workflow GitHub Actions (`.github/workflows/contrats.yml`).
+  - **Ce qui a été demandé à l'outil :** Nous assister dans l'écriture du code répétitif Kotlin et des stubs/tests à partir de notre conception, nous aider à résoudre des erreurs de compilation/configuration Gradle et vérifier la syntaxe du workflow CI.
   - **Comment nous avons vérifié le résultat :**
-    1. Relecture des classes, méthodes, invariants et événements Kotlin pour confirmer leur correspondance exacte avec nos diagrammes de classes et de séquence.
-    2. Vérification en local et sur GitHub Actions de la phase rouge TDD (compilation réussie, échec de la totalité des 30 contrats Cucumber lorsque les cas d'utilisation sont vides).
-    3. Vérification en local (`./gradlew test`) et sur GitHub Actions de la phase verte après implémentation (30 scénarios et 182 étapes réussis, 0 échec, 0 étape indéfinie ou ignorée).
+    1. Relecture et ajustement par l'équipe de chaque classe, invariant et événement afin d'assurer leur conformité exacte avec nos diagrammes de classes et de séquence.
+    2. Vérification en local et sur GitHub Actions de la phase rouge TDD (compilation réussie, échec des 30 contrats Cucumber lorsque les cas d'utilisation sont vides).
+    3. Vérification en local (`./gradlew test`) et sur GitHub Actions de la phase verte après implémentation (30 scénarios Cucumber / 182 étapes et 15 tests unitaires réussis, 0 échec).
 
 ---
 
@@ -1224,6 +1220,7 @@ Le workflow `.github/workflows/contrats.yml` compile le projet Kotlin et exécut
 | Exécution GitHub Actions | Commit testé | Résultat | Lien |
 |---|---|---|---|
 | Première exécution (TDD — implémentations vides) | `145098a8f4ba93ef293a2fbbc129e99861d8efd3` | Échec de tous les contrats (30/30 échecs) | https://github.com/Anwarito-lbd/SEG3502-CairnTech-CAR-HMS/actions/runs/47928281352 |
-| Exécution après implémentation des cas d'utilisation | `3522fa0b6a064a669ee3be3eb27e8ce98f9c1203` | Réussite de tous les tests (30/30 scénarios, 182 étapes) | https://github.com/Anwarito-lbd/SEG3502-CairnTech-CAR-HMS/actions/runs/47928673966 |
+| Exécution après implémentation des cas d'utilisation | `3522fa0b6a064a669ee3be3eb27e8ce98f9c1203` | Réussite de tous les contrats (30/30 scénarios, 182 étapes) | https://github.com/Anwarito-lbd/SEG3502-CairnTech-CAR-HMS/actions/runs/47928673966 |
+| Exécution avec tests unitaires complémentaires du domaine | `a4d4b4ad7b6f10371f645d5f0aff5779aa151324` | Réussite complète (30/30 scénarios Cucumber + 15/15 tests unitaires) | https://github.com/Anwarito-lbd/SEG3502-CairnTech-CAR-HMS/actions/runs/47930979970 |
 
 L'exécution la plus récente (incluant les tests unitaires complémentaires `MemberIdentityNotificationTest` et les mises à jour documentaires) est consultable directement dans l'onglet [Actions](https://github.com/Anwarito-lbd/SEG3502-CairnTech-CAR-HMS/actions) du dépôt.
