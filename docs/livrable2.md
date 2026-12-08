@@ -24,8 +24,8 @@
 
 | Membre | Numéro d'étudiant | Nom d'utilisateur GitHub |
 |---|---|---|
-| Anwar Issaoui | 300254189 | `Anwarito-lbd` |
-| Manassé Biaya | 300268472 | `mxnsbiaya` |
+| Anwar Issaoui | 300463845 | `Anwarito-lbd` |
+| Manassé Biaya | 300421324 | `mxnsbiaya` |
 
 ---
 
