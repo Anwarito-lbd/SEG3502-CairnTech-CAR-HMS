@@ -48,13 +48,14 @@ class SecurityConfig(
                     .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                     .requestMatchers(HttpMethod.GET, "/api/health").permitAll()
                     .requestMatchers(HttpMethod.GET, "/api/hikes").permitAll()
+                    // /api/hikes/manage doit précéder /api/hikes/{id} afin de ne pas correspondre au motif {id}
+                    .requestMatchers(HttpMethod.GET, "/api/hikes/manage").hasAnyRole("HIKE_LEADER", "ADMIN")
                     .requestMatchers(HttpMethod.GET, "/api/hikes/{id}").permitAll()
                     .requestMatchers(HttpMethod.GET, "/api/trails").permitAll()
                     .requestMatchers(HttpMethod.POST, "/api/auth/signin").permitAll()
                     .requestMatchers(HttpMethod.POST, "/api/members/register").permitAll()
 
                     // Opérations réservées aux organisateurs et administrateurs
-                    .requestMatchers(HttpMethod.GET, "/api/hikes/manage").hasAnyRole("HIKE_LEADER", "ADMIN")
                     .requestMatchers(HttpMethod.POST, "/api/hikes").hasAnyRole("HIKE_LEADER", "ADMIN")
                     .requestMatchers(HttpMethod.POST, "/api/hikes/{id}/cancel").hasAnyRole("HIKE_LEADER", "ADMIN")
 
