@@ -9,6 +9,7 @@ Membres : **Anwar Issaoui** (`Anwarito-lbd`, `300463845`) et **Manassé Biaya** 
 
 - **Livrable 2 (Modélisation et implémentation du domaine)** : [`docs/livrable2.md`](docs/livrable2.md)
 - **Livrable 3 (Infrastructure, système complet et bonus Carte de randonnée)** : [`docs/livrable3.md`](docs/livrable3.md)
+- **Vidéo de démonstration (Livrable 3)** : https://youtu.be/YKtwgmTj_00?si=X0LV1f4yZyMla9HA
 
 L'application complète respecte les principes de **Clean Architecture** :
 - `src/main/kotlin/seg3102/carhms/domain/` : modèle tactique DDD pur (agrégats, entités, objets-valeurs, événements, interfaces de fabriques et dépôts, services de domaine, façades — zéro dépendance Spring/JPA).

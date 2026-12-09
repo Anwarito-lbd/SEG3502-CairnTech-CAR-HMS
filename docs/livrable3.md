@@ -291,7 +291,7 @@ Conformément à la section 1.7 de l'énoncé du livrable 3 et aux lignes direct
 ## 8. Démonstration
 
 - **Lien vers la vidéo de démonstration (~10 minutes) :**  
-  *[Lien vidéo de démonstration de l'équipe CairnTech — à insérer lors du téléversement final sur YouTube / OneDrive uOttawa / Google Drive]*
+  https://youtu.be/YKtwgmTj_00?si=X0LV1f4yZyMla9HA
 
 **Plan vérifié couvert par la démonstration :**
 1. **Démarrage & consultation anonyme (UC05 + Bonus Carte)** : lancement de `docker compose up`, visite de `http://localhost:4200` sans connexion, consultation des sentiers CCN et de leurs tracés GPS, filtrage des randonnées ouvertes et visualisation du point de rencontre sur la carte, vérification du refus d'accès aux pages protégées.
